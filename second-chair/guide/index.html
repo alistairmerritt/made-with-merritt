@@ -56,6 +56,7 @@
       <li class="gs-card"><a href="#notifications"><b>Notifications</b><span>Get a notification when your Mac starts playing again, if the Live Activity can’t show.</span></a></li>
       <li class="gs-card"><a href="#know"><b>Everyday tips</b><span>A few useful things to know.</span></a></li>
       <li class="gs-card"><a href="#cl-know"><b>What comes with you</b><span>What stays the same when you switch devices, and what changes.</span></a></li>
+      <li class="gs-card"><a href="#listening"><b>Listening on your Mac</b><span>Keep a private history of what your Mac plays, or send it to ListenBrainz.</span></a></li>
       <li class="gs-card"><a href="#troubleshooting"><b>Something not working?</b><span>Quick fixes for common problems.</span></a></li>
       <li class="gs-card"><a href="#privacy"><b>Privacy and details</b><span>Privacy, limitations and removing the app.</span></a></li>
     </ul>
@@ -70,6 +71,7 @@
         <li><a href="#notifications">Notifications</a></li>
         <li><a href="#know">Everyday tips</a></li>
         <li><a href="#cl-know">What comes with you</a></li>
+        <li><a href="#listening">Listening on your Mac</a></li>
         <li><a href="#troubleshooting">Something not working?</a></li>
         <li><a href="#feedback">Feedback</a></li>
         <li><a href="#privacy">Privacy and details</a></li>
@@ -229,6 +231,30 @@
         </div>
       </section>
 
+      <!-- ============ Listening on your Mac ============ -->
+      <section id="listening" aria-labelledby="listening-h">
+        <h2 id="listening-h">Listening on your Mac</h2>
+        <p>Second Chair for Mac can keep a private history of the songs your Mac plays, and send them to ListenBrainz. Both are off until you turn them on, in <span class="ui">Listening Settings…</span> in the music note’s gear (⚙︎) menu. They need Second Chair for Mac 0.4.0 or later.</p>
+        <p>A song counts once you’ve heard half of it, or four minutes of it, in Music on your Mac. Songs played on your iPhone aren’t counted.</p>
+
+        <h3>Keep a listening history</h3>
+        <ol class="gs-seq">
+          <li><span class="gs-dev">Mac</span><span>In Listening Settings, turn on <kbd class="ui">Keep a Listening History</kbd>.</span></li>
+          <li><span class="gs-dev">Mac</span><span>To see it, choose <kbd class="ui">Listening History</kbd> in the gear (⚙︎) menu.</span></li>
+        </ol>
+        <p>Choose how long it keeps songs under <span class="ui">Keep Songs For</span>: a month, a year or forever. It’s a year unless you change it. The history stays on your Mac, with no account, and nothing in it is sent anywhere.</p>
+        <p>To delete it, choose <span class="ui">Clear History…</span>. Turning the history off deletes it too.</p>
+
+        <h3>Send your listens to ListenBrainz</h3>
+        <ol class="gs-seq">
+          <li><span class="gs-dev">Mac</span><span>In Listening Settings, click <kbd class="ui">Find Your Token</kbd> and copy your user token from your ListenBrainz settings.</span></li>
+          <li><span class="gs-dev">Mac</span><span>Paste it under ListenBrainz, then click <kbd class="ui">Connect</kbd>.</span></li>
+        </ol>
+        <p>Your Mac then sends each song it counts: its title, artist, album and length, when you played it, its Apple Music link if it has one, and that Second Chair sent it. Turn on <span class="ui">Show What’s Playing Now</span> to also show each song on your profile as it starts. Your listens on ListenBrainz are public.</p>
+        <p>If your Mac can’t reach ListenBrainz, songs wait and are sent later. <span class="ui">Status</span> shows how many are waiting. Songs still waiting after 14 days aren’t sent.</p>
+        <p>To stop, click <span class="ui">Disconnect…</span>. Your token is removed from your Mac, and songs not yet sent won’t be sent. Listens already sent stay on ListenBrainz.</p>
+      </section>
+
       <!-- ============ Help ============ -->
       <section id="troubleshooting" aria-labelledby="trouble-h">
         <h2 id="trouble-h">Something not working?</h2>
@@ -282,6 +308,14 @@
           <details><summary><span class="says">Apple Music on your iPhone didn’t start this song. Nothing changed on your Mac.</span></summary><div><p>Try again in a moment.</p></div></details>
           <details><summary><span class="says">Your Mac didn’t respond. Try again.</span></summary><div><p>Check your Mac is awake and Second Chair is running, then try again.</p></div></details>
         </div>
+
+        <h3 class="mi-grp">Listening on your Mac</h3>
+        <div class="mi-faq">
+          <details><summary>A song isn’t in your history, or on ListenBrainz</summary><div><p>A song counts once you’ve heard half of it, or four minutes of it, in Music on your Mac. Songs played on your iPhone aren’t counted. For ListenBrainz, check <span class="ui">Status</span> in Listening Settings.</p></div></details>
+          <details><summary>Listening Settings says <span class="says">ListenBrainz doesn’t recognise that token.</span></summary><div><p>Click <span class="ui">Find Your Token</span>, copy your user token again, and paste all of it.</p></div></details>
+          <details><summary>Listening Settings says <span class="says">ListenBrainz can’t be reached. Check your connection and try again.</span></summary><div><p>Check your Mac’s internet connection, then click <span class="ui">Connect</span> again.</p></div></details>
+          <details><summary>Listening Settings says <span class="says">ListenBrainz no longer accepts this Mac’s token.</span></summary><div><p>Copy your user token from ListenBrainz again, paste it in Listening Settings and click <span class="ui">Update Token</span>. Songs waiting are then sent.<span class="why">The token changed on ListenBrainz, for example after you reset it there. Only Listening Settings shows this, not the menu bar menu.</span></p></div></details>
+        </div>
         <p><strong>Still stuck?</strong> <a href="#feedback">Let me know</a>.</p>
       </section>
 
@@ -295,6 +329,7 @@
       <section id="privacy" aria-labelledby="privacy-h">
         <h2 id="privacy-h">Privacy and details</h2>
         <p>Second Chair sends playback information, artwork and your devices’ names through a relay service run by its developer to show your Mac’s music on your iPhone. Continue Listening also sends the information needed to resume playback, such as the playlist or album and upcoming songs.</p>
+        <p>Your listening history, if you keep one, stays on your Mac. If you connect ListenBrainz, your Mac sends the songs you’ve heard to it directly, not through the relay.</p>
         <p>There are no analytics, and you don’t need an account. <a href="/privacy/#second-chair">Read the privacy policy</a></p>
         <div class="mi-group">
           <details class="more ref" id="privacy-detail">
@@ -303,12 +338,15 @@
               <li><strong>Whenever playback changes,</strong> to the developer’s relay server and on to your iPhone through Apple’s push notification service: the song’s title, artist, album, length and position, whether it’s playing, the artwork, the volume of Music on your Mac, the names of your Mac’s speakers, and the names of your Mac and iPhone.</li>
               <li><strong>Only after you’ve connected to Music for Continue Listening:</strong> the song’s Apple Music ID, up to 25 songs from Up Next, and Music’s shuffle and repeat settings. For a playlist or album in your library, also its name, the album’s artist (for albums), its song count, the current song’s place in it and whether it’s shuffled. Second Chair also sends whether your Mac is shuffling its whole library and whether playback is from Apple Music outside your library. For playback outside your library, it sends when that playback started.</li>
               <li><strong>To Apple’s public catalogue search,</strong> only for songs Music has no artwork or Apple Music ID for: the album name, lead artist and country.</li>
+              <li><strong>To ListenBrainz, only if you connect it,</strong> straight from your Mac, not through the relay: each song counted, with its title, artist, album and length, when you played it, its Apple Music link if it has one, and that Second Chair sent it. With <span class="ui">Show What’s Playing Now</span> on, also each song as it starts.</li>
               <li><strong>From your iPhone to Apple Music,</strong> for Continue Listening: requests for the song’s station, your recently played list, and the songs in a playlist or album from that list. These identify what your iPhone is playing and the song’s place in it.</li>
+              <li><strong>From your iPhone to Apple Music, for the song menu on Home:</strong> a lookup of the song your Mac is playing, and whether it’s in your library. <span class="ui">Add to Library</span> adds that song to your library when you tap it.</li>
               <li><strong>From your iPhone to Apple Music, to add to your library,</strong> only for Continue on Mac and only when you choose Add &amp; Continue or have chosen Add to Library: a request to add an Apple Music playlist or album to your library, so your Mac can play it. This changes your library.</li>
               <li><strong>From your iPhone to your Mac, through the relay,</strong> for Continue on Mac when your Mac can’t skip ahead to the song in its own queue: the song’s Apple Music ID, title and playback position. This also includes what it’s playing from: a playlist’s name, Apple Music ID (if it has one), song count, current song’s place and shuffle state; an album’s title, artist, song count, current song’s place and shuffle state; or a station’s Apple Music ID and name. It also includes whether your whole library is shuffled, your repeat setting, and whether the playlist or album was just added to your library. The relay passes this information on without keeping it.</li>
               <li><strong>Between your iPhone and your Mac, through the relay,</strong> for <span class="ui">Continue from iPhone</span> when the playlist or album isn’t in your library: its name, so your Mac can ask you, and your answer back to your iPhone. The relay passes the name on without keeping it, and keeps your answer with that request for up to two minutes.</li>
               <li><strong>Stays on each device:</strong> your other playlists and albums. Each device reads its own library to find the song, and only the playlist or album that’s playing is named.</li>
               <li><strong>Stays on your Mac:</strong> the local connection between Second Chair and Music. That’s why macOS asks for local network access. Second Chair shares this connection’s status with your iPhone for the Continue Listening status; playback information travels through the relay as described above.</li>
+              <li><strong>Also only on your Mac:</strong> your listening history, and your ListenBrainz token, which is kept in your Mac’s keychain. Neither goes to the relay.</li>
             </ul>
             <p>The six-digit device pairing code is random, lasts five minutes and works once. After pairing, each device has its own long random key. Unpairing from either side cancels both keys.</p>
             <p><strong>This website</strong> uses no site analytics. Its headline typeface comes from Adobe Fonts, so your browser loads it from Adobe, which counts page views for font licensing. If you try the demo with your own song, what you type goes to Apple’s public catalogue search; the artwork and 30-second preview come from Apple.</p>
@@ -331,8 +369,9 @@
               <li><strong>To hide the player</strong> without unpairing, choose <span class="ui">Stop Showing</span> in Settings in the iPhone app. This also stops the Live Activity.</li>
               <li><strong>To unpair,</strong> choose <span class="ui">Unpair iPhone…</span> in the gear (⚙︎) menu on your Mac and confirm, or <span class="ui">Unpair Mac</span> in Settings › Mac in the iPhone app. Either action unpairs both devices. Unpair before deleting the apps to cancel the connection.</li>
               <li><strong>To disconnect Continue Listening,</strong> choose <span class="ui">Disconnect from Music</span> in the gear (⚙︎) menu on your Mac. Second Chair remains listed under Devices in Music. To remove that entry, use Music › Settings › Advanced › <span class="ui">Forget All Remotes</span>. This removes every remote, including any others you use.</li>
+              <li><strong>To stop the listening history or ListenBrainz,</strong> open <span class="ui">Listening Settings…</span> in the gear (⚙︎) menu. Turning off <span class="ui">Keep a Listening History</span> deletes the history. <span class="ui">Disconnect…</span> removes your ListenBrainz token from your Mac.</li>
 
-              <li><strong>To remove the Mac app,</strong> turn off <span class="ui">Launch at Login</span> and choose <span class="ui">Quit Second Chair</span>, both in the gear (⚙︎) menu, then move it from Applications to the Bin.</li>
+              <li><strong>To remove the Mac app,</strong> first turn off the listening history and disconnect ListenBrainz, if you use them. Then turn off <span class="ui">Launch at Login</span> and choose <span class="ui">Quit Second Chair</span>, both in the gear (⚙︎) menu, and move it from Applications to the Bin.</li>
               <li><strong>To remove the iPhone app,</strong> delete it like any other app.</li>
             </ul>
           </details>
@@ -347,7 +386,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>Second Chair is an independent project by <a href="/">Made with Merritt</a>. Mac 0.3.13 beta.</p>
+  <p>Second Chair is an independent project by <a href="/">Made with Merritt</a>. Mac 0.4.0 beta.</p>
   <nav aria-label="Footer">
     <a href="../">Home</a>
     <a href="../getting-started/">Getting started</a>

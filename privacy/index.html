@@ -107,7 +107,7 @@
 
     <p class="pp-eyebrow">Legal</p>
     <h1 class="pp-title">Privacy Policy</h1>
-    <p class="pp-date">Last updated: 28 November 2026</p>
+    <p class="pp-date">Last updated: 7 December 2026</p>
 
     <div class="pp-body">
 
@@ -186,7 +186,7 @@
       <p>Alistair Merritt<br><a href="/?contact=1" style="color: inherit; border-bottom: 1px solid var(--grey-3); padding-bottom: 1px; text-decoration: none;">Get in touch via the contact form</a></p>
 
       <h2 id="second-chair" class="pp-section">Second Chair</h2>
-      <p>Second Chair is an iPhone app and a Mac app. The Mac app reads what Music is playing on your Mac. It sends that to your iPhone through a relay server I run, so your iPhone can show it on the Lock Screen and in StandBy. Your taps on the iPhone go back to your Mac the same way. There are no accounts: you pair your iPhone with your Mac using a code.</p>
+      <p>Second Chair is an iPhone app and a Mac app. The Mac app reads what Music is playing on your Mac. It sends that to your iPhone through a relay server I run, so your iPhone can show it on the Lock Screen and in StandBy. Your taps on the iPhone go back to your Mac the same way. Second Chair has no accounts of its own: you pair your iPhone with your Mac using a code.</p>
 
       <h3>What the relay holds</h3>
       <p>While your iPhone and Mac are paired, the relay holds:</p>
@@ -219,7 +219,7 @@
       <p>When you use Continue from iPhone on your Mac and the playlist or album isn't in your library, your iPhone sends its name to your Mac through the relay, so your Mac can ask you whether to add it. The relay passes it on without keeping it. Your answer goes back to your iPhone the same way, and the relay keeps it with that request for up to two minutes.</p>
 
       <h3>What Second Chair doesn't do</h3>
-      <p>There are no accounts, and Second Chair doesn't ask for your name or email address. It doesn't keep a history of what you listen to. It has no advertising, analytics or tracking. I don't sell anything about you or share it with anyone, apart from the services that run Second Chair, listed below.</p>
+      <p>Second Chair has no accounts of its own, and doesn't ask for your name or email address. It keeps a history of what you listen to only if you turn one on, on your Mac. It has no advertising, analytics or tracking. I don't sell anything about you or share it with anyone, apart from the services that run Second Chair, listed below. If you connect ListenBrainz, your Mac sends your listens to it directly, as described below.</p>
 
       <h3>Pairing</h3>
       <p>Pairing codes expire after five minutes. To stop people guessing codes, the relay counts pairing attempts from each IP address, and deletes each count within an hour.</p>
@@ -230,11 +230,19 @@
       <h3>On your iPhone and Mac</h3>
       <ul>
         <li>Both apps keep their settings and pairing key on the device.</li>
-        <li><strong>Apple Music on your iPhone:</strong> if you allow access, Second Chair reads what Apple Music is playing on your iPhone, the playlists and albums in your library, your recently played list and the songs of a playlist or album in it, and searches the Apple Music catalogue, for Continue Listening. This happens on your iPhone and between your iPhone and Apple. Only the playlist, album or station that's playing goes anywhere else, as described above.</li>
-        <li><strong>Adding to your Apple Music library:</strong> when you use Continue on Mac with an Apple Music playlist or album that isn't in your library, Second Chair asks Apple Music to add it to your library, so your Mac can play it. This changes your library: the playlist or album stays there until you remove it. It happens only when you choose Add &amp; Continue, or have chosen Add to Library in the iPhone app's Settings. By default, Second Chair asks first.</li>
+        <li><strong>Apple Music on your iPhone:</strong> if you allow access, Second Chair reads what Apple Music is playing on your iPhone, the playlists and albums in your library, your recently played list and the songs of a playlist or album in it, and searches the Apple Music catalogue, for Continue Listening. It also looks up the song your Mac is playing, and checks whether it's in your library, for the song menu on the iPhone app's Home screen. This happens on your iPhone and between your iPhone and Apple. Only the playlist, album or station that's playing goes anywhere else, as described above.</li>
+        <li><strong>Adding to your Apple Music library:</strong> when you use Continue on Mac with an Apple Music playlist or album that isn't in your library, Second Chair asks Apple Music to add it to your library, so your Mac can play it. This changes your library: the playlist or album stays there until you remove it. It happens only when you choose Add &amp; Continue, or have chosen Add to Library in the iPhone app's Settings. By default, Second Chair asks first. Separately, Add to Library in the song menu adds the song your Mac is playing to your library when you tap it. It stays there until you remove it.</li>
         <li><strong>The Mac app</strong> looks songs up in Apple's iTunes Search service, by artist, title and album, to find their artwork and Apple Music IDs.</li>
         <li><strong>Music on your Mac:</strong> once you connect Second Chair to Music for Continue Listening, the Mac app reads your Music library, its playlists and its albums on your Mac, to find each song's Apple Music ID and the playlist or album it plays from. Only what's described above leaves your Mac.</li>
         <li><strong>Try a Demo,</strong> in the iPhone app, uses a simulated Mac on your iPhone and sends nothing to the relay.</li>
+      </ul>
+
+      <h3>Listening on your Mac</h3>
+      <p>The Mac app can keep a private history of what it plays, and send your listens to ListenBrainz. Both are off unless you turn them on, in Listening Settings in the Mac app. A song counts once you've heard half of it, or four minutes of it, in Music on your Mac. Songs played on your iPhone aren't counted.</p>
+      <ul>
+        <li><strong>Listening history:</strong> for each song counted, your Mac keeps its title, artist, album and length, when you played it, its Apple Music ID, and a small copy of its artwork. It isn't sent anywhere: not to the relay, and not to me. Songs are kept for a month, a year or forever, as you choose; a year unless you change it. Clear History, or turning the history off, deletes it from your Mac. Like other files in your Library, it's included in Time Machine backups, so a backup made before you cleared it keeps a copy until Time Machine removes that backup.</li>
+        <li><strong>ListenBrainz:</strong> if you connect your ListenBrainz account, your Mac sends each song counted to ListenBrainz directly, not through the relay: its title, artist, album and length, when you played it, its Apple Music link when it has one, and that Second Chair sent it. If you turn on Show What's Playing Now, it also sends each song as it starts. Listens on ListenBrainz are public, and ListenBrainz includes them in the data it publishes. Your ListenBrainz user token is kept in your Mac's keychain, and your user name in the app's settings; neither is sent to the relay or to me. Disconnect removes the token from your Mac, and songs not yet sent aren't sent. Listens already sent stay on ListenBrainz until you delete them there. ListenBrainz is run by the MetaBrainz Foundation: <a href="https://metabrainz.org/privacy" style="color: inherit; border-bottom: 1px solid var(--grey-3); padding-bottom: 1px; text-decoration: none;">MetaBrainz's privacy policy</a></li>
+        <li><strong>While either is on,</strong> the Mac app keeps a small file with the song playing, any songs waiting to be sent to ListenBrainz, and the songs counted in the last 14 days, so a song isn't counted twice. Songs still waiting after 14 days aren't sent. The file is deleted when both are off.</li>
       </ul>
 
       <h3>Services that run Second Chair</h3>
@@ -244,7 +252,7 @@
       </ul>
 
       <h3>Questions and deletion</h3>
-      <p>To ask what the relay holds for your pairing, or to have it deleted, use the <a href="/?contact=1" style="color: inherit; border-bottom: 1px solid var(--grey-3); padding-bottom: 1px; text-decoration: none;">contact form</a>.</p>
+      <p>To ask what the relay holds for your pairing, or to have it deleted, use the <a href="/?contact=1" style="color: inherit; border-bottom: 1px solid var(--grey-3); padding-bottom: 1px; text-decoration: none;">contact form</a>. Your listening history and ListenBrainz token are only on your Mac, so I can't see or delete them: Clear History and Disconnect do that.</p>
 
       <h2>Changes to this policy</h2>
       <p>This Privacy Policy may be updated from time to time to reflect changes to the website or the services used to run it. The latest version will always be published on this page.</p>
