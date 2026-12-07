@@ -237,14 +237,14 @@
       <section id="listening" aria-labelledby="listening-h">
         <h2 id="listening-h">Listening on your Mac</h2>
         <p>Second Chair for Mac can keep a private history of the songs your Mac plays, and send them to ListenBrainz. Both are off until you turn them on, in <span class="ui">Listening Settings…</span> in the music note’s gear (⚙︎) menu. They need Second Chair for Mac 0.4.1 or later.</p>
-        <p>A song counts once you’ve heard half of it, or four minutes of it, in Music on your Mac. Songs played on your iPhone aren’t counted.</p>
+        <p>A song longer than 30 seconds counts once you’ve heard half of it, or four minutes of it, in Music on your Mac. Songs played on your iPhone aren’t counted.</p>
 
         <h3>Keep a listening history</h3>
         <ol class="gs-seq">
-          <li><span class="gs-dev">Mac</span><span>In Listening Settings, turn on <kbd class="ui">Keep a Listening History</kbd>.</span></li>
-          <li><span class="gs-dev">Mac</span><span>To see it, choose <kbd class="ui">Listening History</kbd> in the gear (⚙︎) menu.</span></li>
+          <li><span class="gs-dev">Mac</span><span>In Listening Settings, turn on <kbd class="ui">Listening History</kbd>.</span></li>
+          <li><span class="gs-dev">Mac</span><span>To see it, click <kbd class="ui">View History</kbd> in Listening Settings, or choose <kbd class="ui">Listening History</kbd> in the gear (⚙︎) menu.</span></li>
         </ol>
-        <p>Choose how long it keeps songs under <span class="ui">Keep Songs For</span>: a month, a year or forever. It’s a year unless you change it. The history stays on your Mac, with no account, and nothing in it is sent anywhere.</p>
+        <p>Choose how long it keeps songs under <span class="ui">Keep History For</span>: 1 month, 1 year or forever. It’s 1 year unless you change it. Your listening history is stored locally on your Mac and isn’t shared by Second Chair. It’s separate from ListenBrainz.</p>
         <p>To delete it, choose <span class="ui">Clear History…</span>. Turning the history off deletes it too.</p>
 
         <h3>Send your listens to ListenBrainz</h3>
@@ -252,9 +252,9 @@
           <li><span class="gs-dev">Mac</span><span>In Listening Settings, click <kbd class="ui">Find Your Token</kbd> and copy your user token from your ListenBrainz settings.</span></li>
           <li><span class="gs-dev">Mac</span><span>Paste it under ListenBrainz, then click <kbd class="ui">Connect</kbd>.</span></li>
         </ol>
-        <p>Your Mac then sends each song it counts: its title, artist, album and length, when you played it, its Apple Music link if it has one, and that Second Chair sent it. Turn on <span class="ui">Show What’s Playing Now</span> to also show each song on your profile as it starts. Your listens on ListenBrainz are public.</p>
+        <p>Your Mac then submits each song it counts: its title, artist, album and duration, when you played it, its Apple Music link if it has one, and Second Chair as the submitting app. Turn on <span class="ui">Show What’s Playing Now</span> to also show each song on your profile as it starts. Your listening activity on ListenBrainz is public.</p>
         <p>If your Mac can’t reach ListenBrainz, songs wait and are sent later. <span class="ui">Status</span> shows how many are waiting. Songs still waiting after 14 days aren’t sent.</p>
-        <p>To stop, click <span class="ui">Disconnect…</span>. Your token is removed from your Mac, and songs not yet sent won’t be sent. Listens already sent stay on ListenBrainz.</p>
+        <p>To stop, click <span class="ui">Disconnect…</span>. Your user token is removed from your Mac, and songs waiting won’t be submitted. Songs already submitted stay on ListenBrainz.</p>
       </section>
 
       <!-- ============ Help ============ -->
@@ -320,10 +320,10 @@
 
         <h3 class="mi-grp">Listening on your Mac</h3>
         <div class="mi-faq">
-          <details><summary>A song isn’t in your history, or on ListenBrainz</summary><div><p>A song counts once you’ve heard half of it, or four minutes of it, in Music on your Mac. Songs played on your iPhone aren’t counted. For ListenBrainz, check <span class="ui">Status</span> in Listening Settings.</p></div></details>
-          <details><summary>Listening Settings says <span class="says">ListenBrainz doesn’t recognise that token.</span></summary><div><p>Click <span class="ui">Find Your Token</span>, copy your user token again, and paste all of it.</p></div></details>
+          <details><summary>A song isn’t in your history, or on ListenBrainz</summary><div><p>A song longer than 30 seconds counts once you’ve heard half of it, or four minutes of it, in Music on your Mac. Songs played on your iPhone aren’t counted. For ListenBrainz, check <span class="ui">Status</span> in Listening Settings.</p></div></details>
+          <details><summary>Listening Settings says <span class="says">ListenBrainz doesn’t recognise that token. Check it and try again.</span></summary><div><p>Click <span class="ui">Find Your Token</span>, copy your user token again, and paste all of it.</p></div></details>
           <details><summary>Listening Settings says <span class="says">ListenBrainz can’t be reached. Check your connection and try again.</span></summary><div><p>Check your Mac’s internet connection, then click <span class="ui">Connect</span> again.</p></div></details>
-          <details><summary>Listening Settings says <span class="says">ListenBrainz no longer accepts this Mac’s token.</span></summary><div><p>Copy your user token from ListenBrainz again, paste it in Listening Settings and click <span class="ui">Update Token</span>. Songs waiting are then sent.<span class="why">The token changed on ListenBrainz, for example after you reset it there. Only Listening Settings shows this, not the menu bar menu.</span></p></div></details>
+          <details><summary>Listening Settings says <span class="says">ListenBrainz no longer accepts your user token.</span></summary><div><p>Copy your user token from ListenBrainz again, paste it in Listening Settings and click <span class="ui">Update Token</span>. Songs waiting are then sent.<span class="why">The token changed on ListenBrainz, for example after you reset it there. Only Listening Settings shows this, not the menu bar menu.</span></p></div></details>
         </div>
         <p><strong>Still stuck?</strong> <a href="#feedback">Let me know</a>.</p>
       </section>
@@ -378,7 +378,7 @@
               <li><strong>To hide the player</strong> without unpairing, choose <span class="ui">Stop Showing</span> in Settings in the iPhone app. This also stops the Live Activity.</li>
               <li><strong>To unpair,</strong> choose <span class="ui">Unpair iPhone…</span> in the gear (⚙︎) menu on your Mac and confirm, or <span class="ui">Unpair Mac</span> in Settings › Mac in the iPhone app. Either action unpairs both devices. Unpair before deleting the apps to cancel the connection.</li>
               <li><strong>To disconnect Continue Listening,</strong> choose <span class="ui">Disconnect from Music</span> in the gear (⚙︎) menu on your Mac. Second Chair remains listed under Devices in Music. To remove that entry, use Music › Settings › Advanced › <span class="ui">Forget All Remotes</span>. This removes every remote, including any others you use.</li>
-              <li><strong>To stop the listening history or ListenBrainz,</strong> open <span class="ui">Listening Settings…</span> in the gear (⚙︎) menu. Turning off <span class="ui">Keep a Listening History</span> deletes the history. <span class="ui">Disconnect…</span> removes your ListenBrainz token from your Mac.</li>
+              <li><strong>To stop the listening history or ListenBrainz,</strong> open <span class="ui">Listening Settings…</span> in the gear (⚙︎) menu. Turning off <span class="ui">Listening History</span> deletes the history. <span class="ui">Disconnect…</span> removes your ListenBrainz token from your Mac.</li>
 
               <li><strong>To remove the Mac app,</strong> first turn off the listening history and disconnect ListenBrainz, if you use them. Then turn off <span class="ui">Launch at Login</span> and choose <span class="ui">Quit Second Chair</span>, both in the gear (⚙︎) menu, and move it from Applications to the Bin.</li>
               <li><strong>To remove the iPhone app,</strong> delete it like any other app.</li>
@@ -395,7 +395,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>Second Chair is an independent project by <a href="/">Made with Merritt</a>. Mac 0.4.1 beta.</p>
+  <p>Second Chair is an independent project by <a href="/">Made with Merritt</a>. Mac 0.4.2 beta.</p>
   <nav aria-label="Footer">
     <a href="../">Home</a>
     <a href="../getting-started/">Getting started</a>
