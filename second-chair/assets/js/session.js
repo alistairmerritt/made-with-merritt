@@ -30,7 +30,7 @@ const RECORDS = [
 // at once rather than showing the one they cached for up to 10 minutes.
 const ART_V = 2;
 const artURL = (r, small) => r.art || `${ART_BASE}${r.id}${small ? '-sm' : ''}.webp?v=${ART_V}`;   // a song picked from Apple Music brings its own artwork
-const BIG_ART = '.sb-art, .hand-art';   // the only places a cover is shown larger than 72 px
+const BIG_ART = '.sb-art, .hand-art, .scl-art, .sca-art';   // the only places a cover is shown larger than 72 px
 const artFor = (img, r) => artURL(r, !img.closest(BIG_ART));
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

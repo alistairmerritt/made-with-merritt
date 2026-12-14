@@ -17,14 +17,30 @@ const session = new Session({ index: 0, position: RECORDS[0].duration - FIRST_SO
 // The page wears the colour of whatever the iPhone in the hero is showing.
 paintStage(stage, RECORDS[0]);
 
+// Second Chair's own screens show two things the system players don't: Up Next (the Mac's next song) and
+// Add to Library (+, then a checkmark). Songs added with + here are remembered for the visit, as the app's checkmark is.
+const inLibrary = new Set();
+function showAppExtras(root, index) {
+  const r = RECORDS[index], next = RECORDS[(index + 1) % RECORDS.length];
+  for (const el of root.querySelectorAll('[data-bind="next-title"]')) el.textContent = next.title;
+  for (const el of root.querySelectorAll('[data-bind="next-artist"]')) el.textContent = next.artist;
+  for (const b of root.querySelectorAll('[data-lib]')) {
+    const added = inLibrary.has(r.id);
+    b.toggleAttribute('data-added', added);
+    b.setAttribute('aria-label', added ? `${r.title} is in your library` : `Add ${r.title} to your library`);
+    b.setAttribute('aria-disabled', String(added));
+  }
+}
+
 const surfaces = [];
 for (const el of $$('[data-surface="mac"]')) surfaces.push(new Surface(el, session, { role: 'mac' }));
 for (const el of $$('[data-surface="iphone"]')) {
   const inHero = !!el.closest('.hero');
   surfaces.push(new Surface(el, session, {
     role: 'iphone',
-    onShow: (r, { trackChanged }) => {
+    onShow: (r, { trackChanged, snap }) => {
       if (!trackChanged) return;
+      showAppExtras(el, snap.index);
       paintStage(el, r);                                  // the screen's own wallpaper
       if (inHero && el.offsetParent !== null) {           // the visible hero phone sets the room
         paintStage(stage, r);
@@ -63,22 +79,61 @@ for (const input of $$('.vol-input')) {
   input.addEventListener('input', () => session.setVolume(Number(input.value) / 100, 'iphone'));
 }
 
-// Now Playing or Live Activity: the same player, laid out as either. The segmented control under the phone picks one;
-// the Watch moves with the player so the two stay level.
+// What the iPhone shows. Now Playing or Live Activity: the Lock Screen's player, laid out as either (the app's Player
+// Display); the Watch moves with the player so the two stay level. Second Chair: the app itself, open, on the same song;
+// opening it brings Now Playing back, so the Watch shows Now Playing. Only what's on the screen changes, never the song.
 (() => {
   const seg = $('.np-mode .seg'), np = $('.ctl-lock .np'), scene = $('.controls-scene');
+  const phone = $('.ctl-lock'), app = $('.ctl-lock .sc-app'), lock = $('.ctl-lock .lock-ui');
   if (!seg || !np) return;
   seg.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-mode]');
     if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    const wasApp = phone.classList.contains('is-app');
     for (const x of $$('button', seg)) x.setAttribute('aria-pressed', String(x === b));
-    const live = b.dataset.mode === 'live';
-    const swap = () => { np.classList.toggle('is-live', live); scene.classList.toggle('is-live', live); };
-    if (reducedMotion.matches) { swap(); return; }
+    const live = b.dataset.mode === 'live', inApp = b.dataset.mode === 'app';
+    const swap = () => {
+      np.classList.toggle('is-live', live); scene.classList.toggle('is-live', live);
+      phone.classList.toggle('is-app', inApp);
+      if (app) app.inert = !inApp;
+      if (lock) lock.inert = inApp;
+    };
+    if (reducedMotion.matches || inApp || wasApp) { swap(); return; }   // to or from the app, the screens cross-fade
     np.classList.add('is-swapping');                       // fade out, change layout, fade back in
     setTimeout(() => { swap(); np.classList.remove('is-swapping'); }, 160);
   });
 })();
+
+// The hero's iPhone: StandBy, or Second Chair on its side. The same phone, the same song, shown another way.
+(() => {
+  const seg = $('.hero-view'), phone = $('.hero-standby');
+  if (!seg || !phone) return;
+  const land = $('.sc-land', phone), standby = $('.standby-ui', phone);
+  seg.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-view]');
+    if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    for (const x of $$('button', seg)) x.setAttribute('aria-pressed', String(x === b));
+    const inApp = b.dataset.view === 'app';
+    phone.classList.remove('is-asleep');                   // a choice made during the opening ends it
+    phone.classList.toggle('is-app', inApp);
+    land.inert = !inApp; standby.inert = inApp;
+    for (const t of $$('[data-for-view]', phone)) t.hidden = t.dataset.forView !== b.dataset.view;
+  });
+})();
+
+// Add to Library, in either of the app's screens: the song shown goes in, and every screen showing it gets the
+// checkmark. As in the app, a checkmark can't be tapped, so nothing is ever taken out.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-lib]');
+  if (!b) return;
+  const s = surfaces.find((x) => x.root.contains(b));
+  if (!s || !s.shown) return;
+  const r = RECORDS[s.shown.index];
+  if (inLibrary.has(r.id)) return;
+  inLibrary.add(r.id);
+  for (const x of surfaces) if (x.role === 'iphone' && x.shown) showAppExtras(x.root, x.shown.index);
+  say(`Added ${r.title} to your library.`);
+});
 // StandBy's speaker mutes and unmutes: the volume is Music's on the Mac, shared by every device, so the sliders
 // follow it to 0 and back. Muting isn't Sound off: the demo plays on, silently, as a muted Mac would.
 let beforeMute = 0;

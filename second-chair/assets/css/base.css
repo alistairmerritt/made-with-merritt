@@ -450,6 +450,122 @@ a.fn:hover { text-decoration: underline; }
 .js .is-asleep .lock-ui > :not(.wall):not(.np) { opacity: .0; }
 .lock-ui > :not(.wall):not(.np) { transition: opacity .7s var(--ease); }
 
+/* ---- Second Chair itself (app main 5c2cc67, 14 December 2026) ----
+   The app's Home in two layouts, measured off Simulator captures of the demo: upright (1206 × 2622) in section 2's phone,
+   and on its side (2622 × 1206, "iPhone on its side") in the hero's. Both are layers of the same screen as StandBy or the
+   Lock Screen, bound to the same song; .is-app on the phone shows them. cqw is the screen's width in both; heights are
+   % of the screen's height. The background is the cover, blurred and darkened, as the app's HomeBackground draws it. */
+.sc-land, .sc-app {
+  position: absolute; inset: 0; container-type: inline-size; color: #fff; font-family: var(--sans);
+  opacity: 0; visibility: hidden; transition: opacity .32s var(--ease), visibility 0s .32s;
+}
+.is-app .sc-land, .is-app .sc-app { opacity: 1; visibility: visible; transition: opacity .32s var(--ease), visibility 0s; }
+.standby-ui, .lock-ui { transition: opacity .32s var(--ease), visibility 0s; }
+.is-app .standby-ui, .is-app .lock-ui { opacity: 0; visibility: hidden; transition: opacity .32s var(--ease), visibility 0s .32s; }
+.sc-wall { position: absolute; inset: 0; overflow: hidden; background: var(--wall-a, #111); }
+.sc-bg { position: absolute; left: -15%; top: -15%; width: 130%; height: 130%; max-width: none; object-fit: cover; filter: blur(9cqw) saturate(1.2) brightness(.6); }
+.sc-wall::after { content: ""; position: absolute; inset: 0; }
+.sc-land .sc-wall::after { background: radial-gradient(115% 95% at 62% 50%, rgba(0, 0, 0, 0), rgba(0, 0, 0, .55)); }
+.sc-app .sc-wall::after { background: linear-gradient(180deg, rgba(0, 0, 0, .8) 0%, rgba(0, 0, 0, .42) 34%, rgba(0, 0, 0, .26) 72%, rgba(0, 0, 0, .32) 100%); }
+.sc-source { margin: 0; display: flex; align-items: center; gap: .55em; font-weight: 600; color: rgba(255, 255, 255, .72); white-space: nowrap; }
+.sc-source svg { flex: none; width: 1.45em; height: 1.45em; fill: currentColor; }
+.sc-pill { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 .12cqw rgba(255, 255, 255, .14); }
+.sc-pill i { border-radius: 50%; background: #30d158; }
+.sc-pill svg { color: #fff; }
+.sc-round { display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 .12cqw rgba(255, 255, 255, .14); color: #fff; }
+.sc-round svg { width: 50%; height: 50%; }
+/* Add to Library: + until the song is in the library, then a checkmark that does nothing more, as in the app. */
+.sc-lib { cursor: pointer; transition: transform .2s var(--ease); -webkit-tap-highlight-color: transparent; }
+.sc-lib:active { transform: scale(.88); }
+.sc-lib .i-added, .sc-lib[data-added] .i-add { display: none; }
+.sc-lib[data-added] .i-added { display: block; }
+.sc-lib[data-added] { cursor: default; }
+.sc-lib:focus-visible, .scl-continue:focus-visible, .sca-continue:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* On its side: the cover left, as tall as fits; the song centred in the column to its right. */
+.scl-art { position: absolute; left: 9%; top: 12.5%; width: 34.4cqw; aspect-ratio: 1; border-radius: 1.4cqw; overflow: hidden; background: rgba(255, 255, 255, .08); box-shadow: 0 1.2cqw 3.6cqw rgba(0, 0, 0, .4); }
+.scl-art img, .sca-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.scl-top { position: absolute; left: 49.9%; right: 9%; top: 12.5%; height: 4cqw; display: flex; align-items: center; gap: 1.1cqw; }
+.scl-top .sc-source { flex: 1; min-width: 0; font-size: 1.37cqw; }
+.scl-top .sc-round { width: 4cqw; height: 4cqw; }
+.scl-top .sc-round svg { width: 2cqw; height: 2cqw; }
+.scl-top .sc-pill { width: 7cqw; height: 4cqw; gap: 1.7cqw; }
+.scl-top .sc-pill i { width: 1cqw; height: 1cqw; }
+.scl-top .sc-pill svg { width: 2.1cqw; height: 2.1cqw; }
+.scl-meta { position: absolute; left: 49.9%; right: 9%; top: calc(32% - 2.27cqw); text-align: center; }
+.scl-meta b, .scl-meta span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scl-meta b { font: 700 3.95cqw/1.15 var(--sans); letter-spacing: -.01em; }
+.scl-meta span { margin-top: .65cqw; font: 500 2.65cqw/1.2 var(--sans); color: rgba(255, 255, 255, .62); }
+.scl-scrub { position: absolute; left: 49.9%; right: 9%; top: calc(52.4% - .35cqw); }
+.sc-land .ios-bar { height: .7cqw; border-radius: 1cqw; background: rgba(255, 255, 255, .2); }
+.sc-land .ios-bar i { background: rgba(255, 255, 255, .9); }
+.scl-times { display: flex; justify-content: space-between; margin-top: 1.34cqw; font: 500 1.4cqw/1 var(--sans); font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .6); }
+.scl-controls { position: absolute; left: 49.9%; right: 9%; top: 66.8%; translate: 0 -50%; display: flex; justify-content: center; gap: 3.4cqw; }
+.scl-controls .ios-btn { width: 9cqw; height: 7cqw; border-radius: 2cqw; }
+.scl-controls .ios-btn svg { width: 5.8cqw; height: 5.8cqw; }
+.scl-controls .ios-btn.pp svg { width: 6cqw; height: 6cqw; }
+.scl-row { position: absolute; left: 49.9%; right: 9%; top: 83%; translate: 0 -50%; display: flex; justify-content: center; align-items: center; gap: 1.55cqw; }
+.scl-row .sc-round { width: 4.1cqw; height: 4.1cqw; }
+.scl-row .sc-lib { color: rgba(255, 255, 255, .7); }
+.scl-continue {
+  display: inline-flex; align-items: center; justify-content: center; gap: .9cqw; width: 22.1cqw; height: 4.05cqw;
+  border-radius: 999px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 .12cqw rgba(255, 255, 255, .14);
+  color: #fff; font: 600 1.8cqw/1 var(--sans); text-decoration: none; white-space: nowrap;
+}
+.scl-continue svg { width: 2.2cqw; height: 2.2cqw; fill: currentColor; }
+
+/* Upright: the large title, then the cover beside the song, the seek bar, the controls, the Mac's volume, Up Next,
+   and Continue Listening at the bottom with its caption. */
+.sca-status { position: absolute; left: 16%; right: 10%; top: 3.65%; translate: 0 -50%; display: flex; justify-content: space-between; align-items: center; font: 600 4.1cqw/1 var(--sans); }
+.sca-icons { display: flex; gap: 1.3cqw; align-items: center; }
+.sca-icons .sig { display: flex; gap: .4cqw; align-items: flex-end; height: 2.75cqw; }
+.sca-icons .sig b { display: block; width: .82cqw; border-radius: .3cqw; background: #fff; }
+.sca-icons .sig b:nth-child(1) { height: 35%; } .sca-icons .sig b:nth-child(2) { height: 55%; } .sca-icons .sig b:nth-child(3) { height: 77%; } .sca-icons .sig b:nth-child(4) { height: 100%; }
+.sca-icons .wifi { width: 4cqw; height: 3cqw; fill: #fff; }
+.sca-icons .bat { display: block; width: 6.2cqw; height: 3cqw; border-radius: .9cqw; background: linear-gradient(90deg, #fff 70%, rgba(255, 255, 255, .35) 70%); }
+.sca-head { position: absolute; left: 5.2%; right: 5.1%; top: 11.2%; translate: 0 -50%; display: flex; align-items: center; justify-content: space-between; }
+.sca-head b { font: 700 8cqw/1 var(--sans); letter-spacing: -.015em; }
+.sca-head .sc-pill { width: 15.3cqw; height: 8.6cqw; gap: 3.6cqw; }
+.sca-head .sc-pill i { width: 2cqw; height: 2cqw; }
+.sca-head .sc-pill svg { width: 4.8cqw; height: 4.8cqw; }
+.sca-song { position: absolute; left: 5%; right: 5%; top: 18.1%; display: flex; gap: 4.3cqw; align-items: flex-start; }
+.sca-art { flex: none; width: 31.7cqw; aspect-ratio: 1; border-radius: 1.6cqw; overflow: hidden; background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 .12cqw rgba(255, 255, 255, .12); }
+.sca-meta { flex: 1; min-width: 0; padding-right: 8cqw; }
+.sca-meta .sc-source { margin-top: .9cqw; font-size: 3.05cqw; line-height: 1.2; }
+.sca-meta b, .sca-meta > span { display: block; font: 400 5cqw/1.22 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sca-meta b { margin-top: 2.5cqw; font-weight: 600; }
+.sca-meta .album { color: rgba(255, 255, 255, .45); }
+.sca-lib { position: absolute; right: -1.9cqw; top: 11.4cqw; width: 9cqw; height: 9cqw; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; background: none; color: #fff; }
+.sca-lib svg { width: 7cqw; height: 7cqw; }
+.sca-scrub { position: absolute; left: 5%; right: 5%; top: calc(38.2% - .87cqw); }
+.sc-app .ios-bar { height: 1.74cqw; border-radius: 1cqw; background: rgba(255, 255, 255, .26); }
+.sc-app .ios-bar i { background: rgba(255, 255, 255, .9); }
+.sc-app .np-scrub, .sc-app .vol-track { position: relative; }
+.sc-app .np-scrub:hover .ios-bar, .sc-app .vol-track:hover .ios-bar { transform: scaleY(1.4); }
+.sc-app .ios-bar { transition: transform .25s var(--ease); }
+.sca-times { display: flex; justify-content: space-between; margin-top: 2.85cqw; font: 500 3cqw/1 var(--sans); font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .55); }
+.sca-controls { position: absolute; left: 0; right: 0; top: 46.05%; translate: 0 -50%; display: flex; justify-content: center; gap: 9cqw; }
+.sca-controls .ios-btn { width: 18cqw; height: 18cqw; }
+.sca-controls .ios-btn svg { width: 12.4cqw; height: 12.4cqw; }
+.sca-controls .ios-btn.pp svg { width: 13cqw; height: 13cqw; }
+.sca-vol { position: absolute; left: 4.4%; right: 4.6%; top: 54.05%; translate: 0 -50%; display: flex; align-items: center; gap: 3.6cqw; }
+.sca-vol .ico { flex: none; width: 5.6cqw; height: 5.6cqw; fill: rgba(255, 255, 255, .55); }
+.sca-vol .ios-bar { height: 1.63cqw; }
+.sca-next { position: absolute; left: 5.4%; right: 5%; top: 62.5%; translate: 0 -50%; display: flex; align-items: center; gap: 3cqw; }
+.sca-next .ico { flex: none; width: 4.8cqw; height: 4.8cqw; color: rgba(255, 255, 255, .62); }
+.sca-next p { flex: 1; min-width: 0; margin: 0; }
+.sca-next small, .sca-next b, .sca-next span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sca-next small { font: 500 3.05cqw/1.6 var(--sans); color: rgba(255, 255, 255, .55); }
+.sca-next b { font: 600 3.9cqw/1.33 var(--sans); }
+.sca-next span { font: 400 3.9cqw/1.33 var(--sans); color: rgba(255, 255, 255, .55); }
+.sca-next .chev { flex: none; width: 3.8cqw; height: 3.8cqw; color: rgba(255, 255, 255, .4); }
+.sca-continue {
+  position: absolute; left: 5%; right: 5%; top: 82.9%; height: 12.3cqw; display: flex; align-items: center; justify-content: center; gap: 2.4cqw;
+  border-radius: 999px; background: #0a8cff; color: #fff; font: 500 4.55cqw/1 var(--sans); text-decoration: none;
+}
+.sca-continue svg { width: 5.4cqw; height: 5.4cqw; fill: currentColor; }
+.sca-caption { position: absolute; left: 9%; right: 9%; top: calc(90.4% - 2.28cqw); margin: 0; text-align: center; font: 400 3.05cqw/1.5 var(--sans); color: rgba(255, 255, 255, .55); }
+
 /* ---- Apple Watch Ultra 4: rendered case, band, watchOS Now Playing ---- */
 /* Apple Watch Ultra, 49 mm, natural titanium, with a tan Alpine Loop: Apple's front-on product photo
    (assets/img/devices/watch-ultra-alpine.webp), padded sideways to a 46.9 mm-wide frame so the screen's cqw sizes hold.
@@ -511,4 +627,5 @@ a.fn:hover { text-decoration: underline; }
 /* Reduced motion: no travel, no swaps; state still changes. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .sc-land, .sc-app, .standby-ui, .lock-ui { transition-delay: 0s !important; }   /* the views swap at once */
 }

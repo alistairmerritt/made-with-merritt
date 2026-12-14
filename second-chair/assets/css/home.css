@@ -51,6 +51,15 @@
 .device-tag { margin: 0; font: 500 .75rem/1.2 var(--sans); letter-spacing: .005em; white-space: nowrap; color: var(--stage-ink); transition: color 1.2s var(--ease); }   /* full ink: at 12px it needs the contrast */
 .device-tag--mac { margin-top: 10px; text-align: right; }                 /* right-aligned with the menu's edge */
 .device-tag--phone { position: absolute; right: 1.4cqw; bottom: 100%; margin-bottom: 12px; }   /* and with the phone's */
+/* StandBy or Second Chair: the same segmented control as section 2's, in the stage's own colours, on the phone's
+   right, after its caption; well away from the headline. */
+.hero-view-row { position: absolute; right: 1.4cqw; bottom: 100%; margin-bottom: 7px; z-index: 3; display: flex; align-items: center; gap: 14px; }
+.hero-view-row .device-tag--phone { position: static; margin: 0; }
+.seg.seg--stage { padding: 2px; background: color-mix(in oklab, var(--stage-ink) 15%, transparent); transition: background-color 1.2s var(--ease); }
+.seg.seg--stage button { padding: 5px 13px; font-size: .75rem; color: color-mix(in oklab, var(--stage-ink) 82%, transparent); }
+.seg.seg--stage button[aria-pressed="true"] { background: var(--stage-ink); color: var(--stage); box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
+.seg.seg--stage button:not([aria-pressed="true"]):hover { color: var(--stage-ink); }
+.seg.seg--stage button:focus-visible { outline-color: var(--stage-ink); }
 
 /* Try it with your own song: bottom left of the first screen, in the stage's ink. */
 .try { position: absolute; left: var(--gutter); bottom: var(--gap); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; color: var(--stage-ink); }
@@ -165,6 +174,9 @@ html:not(.js) .try { display: none; }
   .hero-menu .mm-transport { margin-top: 8px; }
   .hero-standby { width: calc(100vw - var(--gutter) - var(--gap)); margin: 0 calc(var(--gap) - var(--gutter)) 0 auto; }
   .device-tag--phone { bottom: auto; top: 100%; margin: 8px 0 0; }
+  /* Under the phone there's room for one line: the switch, which names what it shows, takes the caption's place. */
+  .hero-view-row { bottom: auto; top: 100%; margin: 6px 0 0; }
+  .hero-view-row .device-tag--phone { display: none; }
   .hero { padding-bottom: calc(var(--gap) + 16px); }
   /* The song's colour runs on under Safari's toolbar: the stage is as tall as the largest viewport, and the
      extra (the toolbars' height) is padding below the content, so nothing sits under the toolbar. iOS 26's
@@ -243,6 +255,7 @@ html:not(.js) .try { display: none; }
   transition: background-color .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease); -webkit-tap-highlight-color: transparent;
 }
 .seg button + button { position: relative; }
+.np-mode .seg button { padding: 7px 15px; }   /* three choices: a little narrower each */
 .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 0 0 .5px rgba(0, 0, 0, .04); }
 .seg button:not([aria-pressed="true"]):hover { color: var(--ink); }
 .seg button:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
@@ -267,10 +280,11 @@ html:not(.js) .try { display: none; }
   .controls-scene { grid-area: scene; width: 100%; max-width: 640px; justify-self: center; align-self: end; aspect-ratio: 100 / 141; margin-bottom: 40px; }   /* the whole phone, then the switch */
   .ctl-lock { width: 62cqw; right: auto; left: 0; }   /* on mobile the Lock Screen stands alone, on the copy's left edge */
   .ctl-watch { display: none; }
-  .np-mode { right: auto; left: 0; width: 62cqw; top: 133cqw; }
+  .np-mode { right: auto; left: 0; width: auto; top: 133cqw; align-items: flex-start; }   /* the switch starts at the phone's edge, so all three fit */
 }
 @media (max-width: 519px) {
   .ctl-menu { width: 100%; max-width: 300px; }
+  .np-mode .seg button { padding: 6px 11px; font-size: .8125rem; }
 }
 
 /* ---------- 3. Continue Listening ---------- */
