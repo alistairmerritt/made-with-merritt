@@ -466,13 +466,14 @@ a.fn:hover { text-decoration: underline; }
 .sc-bg { position: absolute; left: -15%; top: -15%; width: 130%; height: 130%; max-width: none; object-fit: cover; filter: blur(9cqw) saturate(1.2) brightness(.6); }
 .sc-wall::after { content: ""; position: absolute; inset: 0; }
 .sc-land .sc-wall::after { background: radial-gradient(115% 95% at 62% 50%, rgba(0, 0, 0, 0), rgba(0, 0, 0, .55)); }
-.sc-app .sc-wall::after { background: linear-gradient(180deg, rgba(0, 0, 0, .8) 0%, rgba(0, 0, 0, .42) 34%, rgba(0, 0, 0, .26) 72%, rgba(0, 0, 0, .32) 100%); }
+.sc-app .sc-bg { filter: blur(9cqw) saturate(1.5) brightness(.6); }
+.sc-app .sc-wall::after { background: linear-gradient(180deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .87) 6%, rgba(0, 0, 0, .81) 11%, rgba(0, 0, 0, .63) 27%, rgba(0, 0, 0, .45) 53%, rgba(0, 0, 0, .45) 69%, rgba(0, 0, 0, .34) 80%, rgba(0, 0, 0, .33) 100%); }   /* fitted to the capture */
 .sc-source { margin: 0; display: flex; align-items: center; gap: .55em; font-weight: 600; color: rgba(255, 255, 255, .72); white-space: nowrap; }
 .sc-source svg { flex: none; width: 1.45em; height: 1.45em; fill: currentColor; }
-.sc-pill { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 .12cqw rgba(255, 255, 255, .14); }
+.sc-pill { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; }
 .sc-pill i { border-radius: 50%; background: #30d158; }
 .sc-pill svg { color: #fff; }
-.sc-round { display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 .12cqw rgba(255, 255, 255, .14); color: #fff; }
+.sc-round { display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; color: #fff; }
 .sc-round svg { width: 50%; height: 50%; }
 /* Add to Library: + until the song is in the library, then a checkmark that does nothing more, as in the app. */
 .sc-lib { cursor: pointer; transition: transform .2s var(--ease); -webkit-tap-highlight-color: transparent; }
@@ -482,41 +483,63 @@ a.fn:hover { text-decoration: underline; }
 .sc-lib[data-added] { cursor: default; }
 .sc-lib:focus-visible, .scl-continue:focus-visible, .sca-continue:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-/* On its side: the cover left, as tall as fits; the song centred in the column to its right. */
-.scl-art { position: absolute; left: 9%; top: 12.5%; width: 34.4cqw; aspect-ratio: 1; border-radius: 1.4cqw; overflow: hidden; background: rgba(255, 255, 255, .08); box-shadow: 0 1.2cqw 3.6cqw rgba(0, 0, 0, .4); }
-.scl-art img, .sca-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.scl-top { position: absolute; left: 49.9%; right: 9%; top: 12.5%; height: 4cqw; display: flex; align-items: center; gap: 1.1cqw; }
-.scl-top .sc-source { flex: 1; min-width: 0; font-size: 1.37cqw; }
-.scl-top .sc-round { width: 4cqw; height: 4cqw; }
-.scl-top .sc-round svg { width: 2cqw; height: 2cqw; }
-.scl-top .sc-pill { width: 7cqw; height: 4cqw; gap: 1.7cqw; }
-.scl-top .sc-pill i { width: 1cqw; height: 1cqw; }
-.scl-top .sc-pill svg { width: 2.1cqw; height: 2.1cqw; }
-.scl-meta { position: absolute; left: 49.9%; right: 9%; top: calc(32% - 2.27cqw); text-align: center; }
-.scl-meta b, .scl-meta span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.scl-meta b { font: 700 3.95cqw/1.15 var(--sans); letter-spacing: -.01em; }
-.scl-meta span { margin-top: .65cqw; font: 500 2.65cqw/1.2 var(--sans); color: rgba(255, 255, 255, .62); }
-.scl-scrub { position: absolute; left: 49.9%; right: 9%; top: calc(52.4% - .35cqw); }
-.sc-land .ios-bar { height: .7cqw; border-radius: 1cqw; background: rgba(255, 255, 255, .2); }
-.sc-land .ios-bar i { background: rgba(255, 255, 255, .9); }
-.scl-times { display: flex; justify-content: space-between; margin-top: 1.34cqw; font: 500 1.4cqw/1 var(--sans); font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .6); }
-.scl-controls { position: absolute; left: 49.9%; right: 9%; top: 66.8%; translate: 0 -50%; display: flex; justify-content: center; gap: 3.4cqw; }
-.scl-controls .ios-btn { width: 9cqw; height: 7cqw; border-radius: 2cqw; }
-.scl-controls .ios-btn svg { width: 5.8cqw; height: 5.8cqw; }
-.scl-controls .ios-btn.pp svg { width: 6cqw; height: 6cqw; }
-.scl-row { position: absolute; left: 49.9%; right: 9%; top: 83%; translate: 0 -50%; display: flex; justify-content: center; align-items: center; gap: 1.55cqw; }
-.scl-row .sc-round { width: 4.1cqw; height: 4.1cqw; }
-.scl-row .sc-lib { color: rgba(255, 255, 255, .7); }
-.scl-continue {
-  display: inline-flex; align-items: center; justify-content: center; gap: .9cqw; width: 22.1cqw; height: 4.05cqw;
-  border-radius: 999px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 .12cqw rgba(255, 255, 255, .14);
-  color: #fff; font: 600 1.8cqw/1 var(--sans); text-decoration: none; white-space: nowrap;
+/* Liquid Glass (the app's .glassEffect(.regular)), measured off the capture: over the dark background the glass is 14% lighter,
+   with a bright one-pixel line along its top falling off over a few pixels, a dimmer line along its bottom, dark crescents at
+   its curved ends where it bends the light, and a faint shadow. --px is one pixel of the app's own capture. */
+.sc-land { --px: calc(100cqw / 2622); }
+.sc-app { --px: calc(100cqw / 1206); }
+.sc-glass {
+  --hair: max(.5px, var(--px));
+  /* The glass adds about 14% white and keeps the colour behind it: 54/46/37 becomes 83/73/61, and 25/24/24 becomes 56/55/54. */
+  -webkit-backdrop-filter: saturate(1.6); backdrop-filter: saturate(1.6);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .16) 0, rgba(255, 255, 255, .05) calc(var(--px) * 4), rgba(255, 255, 255, 0) calc(var(--px) * 8),
+      rgba(255, 255, 255, 0) calc(100% - var(--px) * 8), rgba(255, 255, 255, .04) calc(100% - var(--px) * 3), rgba(255, 255, 255, .06) 100%),
+    rgba(255, 255, 255, .14);
+  box-shadow:
+    inset 0 var(--hair) 0 rgba(255, 255, 255, .38),
+    inset 0 calc(-1 * var(--hair)) 0 rgba(255, 255, 255, .2),
+    calc(-1 * var(--hair)) 0 0 rgba(0, 0, 0, .55),
+    var(--hair) 0 0 rgba(0, 0, 0, .55),
+    0 calc(var(--px) * 3) calc(var(--px) * 9) rgba(0, 0, 0, .14);
 }
-.scl-continue svg { width: 2.2cqw; height: 2.2cqw; fill: currentColor; }
+
+/* On its side (the sixth pass, cda8ab4): the cover left, full height; the song alone, centred above its bar; the transport
+   midway between the bar and the row; the row of glass buttons evenly spaced. All from the 2622 × 1206 capture. */
+.sc-land .sc-bg { filter: blur(9cqw) saturate(1.2) brightness(.52); }
+.sc-land .sc-wall::after { background: linear-gradient(180deg, rgba(0, 0, 0, .66) 0%, rgba(0, 0, 0, .43) 29%, rgba(0, 0, 0, .28) 54%, rgba(0, 0, 0, .44) 100%); }
+.scl-art { position: absolute; left: 7.09%; top: 10%; width: 36.8cqw; aspect-ratio: 1; border-radius: 1.3cqw; overflow: hidden; background: rgba(255, 255, 255, .08); box-shadow: 0 calc(var(--px) * 8) calc(var(--px) * 30) rgba(0, 0, 0, .35); }
+.scl-art img, .sca-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.scl-meta { position: absolute; left: 50.34%; right: 7.2%; top: 0; height: 100%; text-align: center; pointer-events: none; }
+.scl-meta b, .scl-meta span { position: absolute; left: 0; right: 0; display: block; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scl-meta b { top: calc(16.5% - .15em); font: 700 3.78cqw/1 var(--sans); font-variation-settings: "opsz" 33; }
+.scl-meta span { top: calc(27.2% - .15em); font: 400 2.4cqw/1 var(--sans); font-variation-settings: "opsz" 28; color: rgba(255, 255, 255, .42); }
+.scl-scrub { position: absolute; left: 50.34%; right: 7.2%; top: 45.02%; }
+.sc-land .ios-bar { height: calc(var(--px) * 21); border-radius: 999px; background: rgba(255, 255, 255, .26); }
+.sc-land .ios-bar i { background: rgba(255, 255, 255, .92); }
+.scl-times { position: absolute; left: 0; right: 0; top: calc(var(--px) * 60 - .15em); display: flex; justify-content: space-between; font: 500 1.37cqw/1 var(--sans); font-variation-settings: "opsz" 12; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .42); }
+.scl-controls { position: absolute; left: 0; right: 0; top: 63.9%; height: 0; }
+.scl-controls .ios-btn { position: absolute; top: 0; translate: -50% -50%; width: 9cqw; height: 7cqw; border-radius: 2cqw; }
+.scl-controls [data-cmd="previous"] { left: 59.25%; }
+.scl-controls .pp { left: 71.6%; }
+.scl-controls [data-cmd="next"] { left: 84%; }
+.scl-controls .ios-btn svg { width: 5.75cqw; height: 5.75cqw; }
+.scl-controls .ios-btn.pp svg { width: 5.6cqw; height: 5.6cqw; }
+.scl-row { position: absolute; left: 0; right: 0; top: 85.5%; height: 0; }
+.scl-row > * { position: absolute; top: 0; translate: -50% -50%; }
+.scl-row .sc-round { width: calc(var(--px) * 108); height: calc(var(--px) * 108); }
+.scl-row .sc-round svg { width: 2.4cqw; height: 2.4cqw; }
+.scl-row .sc-lib { left: 56.92%; color: rgba(255, 255, 255, .95); }
+.scl-row .sc-round:last-child { left: 86.33%; color: #fff; }
+.scl-continue {
+  left: 71.6%; display: inline-flex; align-items: center; justify-content: center; gap: .95cqw; width: calc(var(--px) * 576); height: calc(var(--px) * 108);
+  border-radius: 999px; color: #fff; font: 600 1.72cqw/1 var(--sans); font-variation-settings: "opsz" 15; letter-spacing: -.015em; text-decoration: none; white-space: nowrap;   /* Subheadline, semibold */
+}
+.scl-continue svg { width: 2.45cqw; height: 2.45cqw; fill: currentColor; }
 
 /* Upright: the large title, then the cover beside the song, the seek bar, the controls, the Mac's volume, Up Next,
    and Continue Listening at the bottom with its caption. */
-.sca-status { position: absolute; left: 16%; right: 10%; top: 3.65%; translate: 0 -50%; display: flex; justify-content: space-between; align-items: center; font: 600 4.1cqw/1 var(--sans); }
+.sca-status { position: absolute; left: 16%; right: 10%; top: 3.65%; translate: 0 -50%; display: flex; justify-content: space-between; align-items: center; font: 600 4.23cqw/1 var(--sans); font-variation-settings: "opsz" 17; letter-spacing: -.025em; }
 .sca-icons { display: flex; gap: 1.3cqw; align-items: center; }
 .sca-icons .sig { display: flex; gap: .4cqw; align-items: flex-end; height: 2.75cqw; }
 .sca-icons .sig b { display: block; width: .82cqw; border-radius: .3cqw; background: #fff; }
@@ -524,47 +547,47 @@ a.fn:hover { text-decoration: underline; }
 .sca-icons .wifi { width: 4cqw; height: 3cqw; fill: #fff; }
 .sca-icons .bat { display: block; width: 6.2cqw; height: 3cqw; border-radius: .9cqw; background: linear-gradient(90deg, #fff 70%, rgba(255, 255, 255, .35) 70%); }
 .sca-head { position: absolute; left: 5.2%; right: 5.1%; top: 11.2%; translate: 0 -50%; display: flex; align-items: center; justify-content: space-between; }
-.sca-head b { font: 700 8cqw/1 var(--sans); letter-spacing: -.015em; }
+.sca-head b { font: 700 8.46cqw/1 var(--sans); font-variation-settings: "opsz" 34; }   /* Large Title, bold */
 .sca-head .sc-pill { width: 15.3cqw; height: 8.6cqw; gap: 3.6cqw; }
 .sca-head .sc-pill i { width: 2cqw; height: 2cqw; }
 .sca-head .sc-pill svg { width: 4.8cqw; height: 4.8cqw; }
 .sca-song { position: absolute; left: 5%; right: 5%; top: 18.1%; display: flex; gap: 4.3cqw; align-items: flex-start; }
 .sca-art { flex: none; width: 31.7cqw; aspect-ratio: 1; border-radius: 1.6cqw; overflow: hidden; background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 .12cqw rgba(255, 255, 255, .12); }
 .sca-meta { flex: 1; min-width: 0; padding-right: 8cqw; }
-.sca-meta .sc-source { margin-top: .9cqw; font-size: 3.05cqw; line-height: 1.2; }
-.sca-meta b, .sca-meta > span { display: block; font: 400 5cqw/1.22 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sca-meta b { margin-top: 2.5cqw; font-weight: 600; }
-.sca-meta .album { color: rgba(255, 255, 255, .45); }
+.sca-meta .sc-source { margin-top: .63cqw; font-size: 2.99cqw; line-height: 1.333; font-variation-settings: "opsz" 12; }   /* Caption, semibold */
+.sca-meta b, .sca-meta > span { display: block; font: 400 4.98cqw/1.25 var(--sans); font-variation-settings: "opsz" 28; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* Title 3 */
+.sca-meta b { margin-top: 2.15cqw; font-weight: 600; }
+.sca-meta .album { font-size: 4.23cqw; line-height: 1.294; font-variation-settings: "opsz" 17; letter-spacing: -.025em; color: rgba(255, 255, 255, .45); }   /* Body */
 .sca-lib { position: absolute; right: -1.9cqw; top: 11.4cqw; width: 9cqw; height: 9cqw; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; background: none; color: #fff; }
-.sca-lib svg { width: 7cqw; height: 7cqw; }
+.sca-lib svg { width: 5.75cqw; height: 5.75cqw; }
 .sca-scrub { position: absolute; left: 5%; right: 5%; top: calc(38.2% - .87cqw); }
 .sc-app .ios-bar { height: 1.74cqw; border-radius: 1cqw; background: rgba(255, 255, 255, .26); }
 .sc-app .ios-bar i { background: rgba(255, 255, 255, .9); }
 .sc-app .np-scrub, .sc-app .vol-track { position: relative; }
 .sc-app .np-scrub:hover .ios-bar, .sc-app .vol-track:hover .ios-bar { transform: scaleY(1.4); }
 .sc-app .ios-bar { transition: transform .25s var(--ease); }
-.sca-times { display: flex; justify-content: space-between; margin-top: 2.85cqw; font: 500 3cqw/1 var(--sans); font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .55); }
+.sca-times { display: flex; justify-content: space-between; margin-top: 2.85cqw; font: 500 2.99cqw/1 var(--sans); font-variation-settings: "opsz" 12; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .55); }
 .sca-controls { position: absolute; left: 0; right: 0; top: 46.05%; translate: 0 -50%; display: flex; justify-content: center; gap: 9cqw; }
 .sca-controls .ios-btn { width: 18cqw; height: 18cqw; }
-.sca-controls .ios-btn svg { width: 12.4cqw; height: 12.4cqw; }
-.sca-controls .ios-btn.pp svg { width: 13cqw; height: 13cqw; }
-.sca-vol { position: absolute; left: 4.4%; right: 4.6%; top: 54.05%; translate: 0 -50%; display: flex; align-items: center; gap: 3.6cqw; }
+.sca-controls .ios-btn svg { width: 12cqw; height: 12cqw; }
+.sca-controls .ios-btn.pp svg { width: 12.4cqw; height: 12.4cqw; }
+.sca-vol { position: absolute; left: 4.4%; right: 4.6%; top: 54.05%; translate: 0 -50%; display: flex; align-items: center; gap: 3.1cqw; }
 .sca-vol .ico { flex: none; width: 5.6cqw; height: 5.6cqw; fill: rgba(255, 255, 255, .55); }
 .sca-vol .ios-bar { height: 1.63cqw; }
-.sca-next { position: absolute; left: 5.4%; right: 5%; top: 62.5%; translate: 0 -50%; display: flex; align-items: center; gap: 3cqw; }
+.sca-next { position: absolute; left: 5.4%; right: 5%; top: 59.22%; display: flex; align-items: center; gap: 2.4cqw; }
 .sca-next .ico { flex: none; width: 4.8cqw; height: 4.8cqw; color: rgba(255, 255, 255, .62); }
 .sca-next p { flex: 1; min-width: 0; margin: 0; }
 .sca-next small, .sca-next b, .sca-next span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sca-next small { font: 500 3.05cqw/1.6 var(--sans); color: rgba(255, 255, 255, .55); }
-.sca-next b { font: 600 3.9cqw/1.33 var(--sans); }
-.sca-next span { font: 400 3.9cqw/1.33 var(--sans); color: rgba(255, 255, 255, .55); }
+.sca-next small { font: 600 3.23cqw/1.385 var(--sans); font-variation-settings: "opsz" 13; letter-spacing: -.006em; color: rgba(255, 255, 255, .55); }   /* Footnote, semibold */
+.sca-next b { margin-top: -.3cqw; font: 600 3.98cqw/1.3125 var(--sans); font-variation-settings: "opsz" 16; letter-spacing: -.019em; }   /* Callout */
+.sca-next span { font: 400 3.98cqw/1.3125 var(--sans); font-variation-settings: "opsz" 16; letter-spacing: -.019em; color: rgba(255, 255, 255, .55); }
 .sca-next .chev { flex: none; width: 3.8cqw; height: 3.8cqw; color: rgba(255, 255, 255, .4); }
 .sca-continue {
-  position: absolute; left: 5%; right: 5%; top: 82.9%; height: 12.3cqw; display: flex; align-items: center; justify-content: center; gap: 2.4cqw;
-  border-radius: 999px; background: #0a8cff; color: #fff; font: 500 4.55cqw/1 var(--sans); text-decoration: none;
+  position: absolute; left: 5%; right: 5%; top: 82.9%; height: 12.3cqw; display: flex; align-items: center; justify-content: center; gap: 2.1cqw;
+  border-radius: 999px; background: #0a8cff; color: #fff; font: 500 4.23cqw/1 var(--sans); font-variation-settings: "opsz" 17; letter-spacing: -.025em; text-decoration: none;
 }
 .sca-continue svg { width: 5.4cqw; height: 5.4cqw; fill: currentColor; }
-.sca-caption { position: absolute; left: 9%; right: 9%; top: calc(90.4% - 2.28cqw); margin: 0; text-align: center; font: 400 3.05cqw/1.5 var(--sans); color: rgba(255, 255, 255, .55); }
+.sca-caption { position: absolute; left: 10%; right: 10%; top: 89.28%; margin: 0; text-align: center; font: 400 3.23cqw/1.385 var(--sans); font-variation-settings: "opsz" 13; letter-spacing: .02em; color: rgba(255, 255, 255, .55); }   /* Footnote: iOS sets 13 pt wider than the browser's smallest optical size */
 
 /* ---- Apple Watch Ultra 4: rendered case, band, watchOS Now Playing ---- */
 /* Apple Watch Ultra, 49 mm, natural titanium, with a tan Alpine Loop: Apple's front-on product photo
