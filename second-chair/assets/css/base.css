@@ -467,7 +467,7 @@ a.fn:hover { text-decoration: underline; }
 .sc-wall::after { content: ""; position: absolute; inset: 0; }
 .sc-land .sc-wall::after { background: radial-gradient(115% 95% at 62% 50%, rgba(0, 0, 0, 0), rgba(0, 0, 0, .55)); }
 .sc-app .sc-bg { filter: blur(9cqw) saturate(1.5) brightness(.6); }
-.sc-app .sc-wall::after { background: linear-gradient(180deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .87) 6%, rgba(0, 0, 0, .81) 11%, rgba(0, 0, 0, .63) 27%, rgba(0, 0, 0, .45) 53%, rgba(0, 0, 0, .45) 69%, rgba(0, 0, 0, .34) 80%, rgba(0, 0, 0, .33) 100%); }   /* fitted to the capture */
+.sc-app .sc-wall::after { background: linear-gradient(180deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .87) 6%, rgba(0, 0, 0, .81) 11%, rgba(0, 0, 0, .63) 27%, rgba(0, 0, 0, .45) 53%, rgba(0, 0, 0, .45) 69%, rgba(0, 0, 0, .34) 80%, rgba(0, 0, 0, .41) 86%, rgba(0, 0, 0, .41) 94%, rgba(0, 0, 0, .37) 100%); }   /* fitted to the captures */
 .sc-source { margin: 0; display: flex; align-items: center; gap: .55em; font-weight: 600; color: rgba(255, 255, 255, .72); white-space: nowrap; }
 .sc-source svg { flex: none; width: 1.45em; height: 1.45em; fill: currentColor; }
 .sc-pill { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; }
@@ -583,11 +583,27 @@ a.fn:hover { text-decoration: underline; }
 .sca-next span { font: 400 3.98cqw/1.3125 var(--sans); font-variation-settings: "opsz" 16; letter-spacing: -.019em; color: rgba(255, 255, 255, .55); }
 .sca-next .chev { flex: none; width: 3.8cqw; height: 3.8cqw; color: rgba(255, 255, 255, .4); }
 .sca-continue {
-  position: absolute; left: 5%; right: 5%; top: 82.9%; height: 12.3cqw; display: flex; align-items: center; justify-content: center; gap: 2.1cqw;
+  position: absolute; left: 5%; right: 5%; top: 72.88%; height: 12.3cqw; display: flex; align-items: center; justify-content: center; gap: 2.1cqw;   /* raised for the iPhone's row below */
   border-radius: 999px; background: #0a8cff; color: #fff; font: 500 4.23cqw/1 var(--sans); font-variation-settings: "opsz" 17; letter-spacing: -.025em; text-decoration: none;
 }
 .sca-continue svg { width: 5.4cqw; height: 5.4cqw; fill: currentColor; }
-.sca-caption { position: absolute; left: 10%; right: 10%; top: 89.28%; margin: 0; text-align: center; font: 400 3.23cqw/1.385 var(--sans); font-variation-settings: "opsz" 13; letter-spacing: .02em; color: rgba(255, 255, 255, .55); }   /* Footnote: iOS sets 13 pt wider than the browser's smallest optical size */
+.sca-caption { position: absolute; left: 10%; right: 10%; top: 79.29%; margin: 0; text-align: center; font: 400 3.23cqw/1.385 var(--sans); font-variation-settings: "opsz" 13; letter-spacing: .02em; color: rgba(255, 255, 255, .55); }   /* Footnote: iOS sets 13 pt wider than the browser's smallest optical size */
+/* The iPhone's own song, paused: SessionRow in the app (main 8a5bb37). A 48 pt cover, 12 pt apart from three lines
+   (Caption semibold, then Subheadline semibold and Subheadline), padded 10 pt (16 on the right), on the system's tertiary fill
+   with an 18 pt corner; a chevron pointing up. The lines stack at their fonts' natural height, 1 pt apart, as a VStack does.
+   Measured off the capture: 219 px tall, its top at 84.93%. */
+.sca-other {
+  position: absolute; left: 5%; right: 5%; top: 84.93%; height: calc(var(--px) * 219); display: flex; align-items: center;
+  gap: calc(var(--px) * 36); padding: 0 calc(var(--px) * 48) 0 calc(var(--px) * 30); box-sizing: border-box;
+  border-radius: calc(var(--px) * 54); background: rgba(118, 118, 128, .24);
+}
+.sca-other-art { flex: none; width: calc(var(--px) * 144); aspect-ratio: 1; border-radius: calc(var(--px) * 22); overflow: hidden; background: rgba(255, 255, 255, .08); }
+.sca-other-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sca-other p { flex: 1; min-width: 0; margin: 0; }
+.sca-other .sc-source { font-size: 2.99cqw; line-height: 1.193; font-variation-settings: "opsz" 12; color: rgba(255, 255, 255, .6); }
+.sca-other b, .sca-other p > span:last-child { display: block; margin-top: calc(var(--px) * 3); font: 600 3.73cqw/1.193 var(--sans); font-variation-settings: "opsz" 15; letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sca-other p > span:last-child { font-weight: 400; color: rgba(255, 255, 255, .6); }
+.sca-other .chev { flex: none; width: calc(var(--px) * 46); height: calc(var(--px) * 46); color: rgba(255, 255, 255, .32); rotate: -90deg; }
 
 /* ---- Apple Watch Ultra 4: rendered case, band, watchOS Now Playing ---- */
 /* Apple Watch Ultra, 49 mm, natural titanium, with a tan Alpine Loop: Apple's front-on product photo

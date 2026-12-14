@@ -24,6 +24,13 @@ function showAppExtras(root, index) {
   const r = RECORDS[index], next = RECORDS[(index + 1) % RECORDS.length];
   for (const el of root.querySelectorAll('[data-bind="next-title"]')) el.textContent = next.title;
   for (const el of root.querySelectorAll('[data-bind="next-artist"]')) el.textContent = next.artist;
+  // The iPhone's own song, paused, in the row under Continue Listening: always another song than the Mac's.
+  const phone = RECORDS.find((x) => x.id === (r.id === 'tidewater' ? 'allotment' : 'tidewater'));
+  if (phone) {
+    for (const el of root.querySelectorAll('[data-phone="title"]')) el.textContent = phone.title;
+    for (const el of root.querySelectorAll('[data-phone="artist"]')) el.textContent = phone.artist;
+    for (const img of root.querySelectorAll('[data-phone="art"]')) { const src = artURL(phone, true); if (img.getAttribute('src') !== src) img.src = src; }
+  }
   for (const b of root.querySelectorAll('[data-lib]')) {
     const added = inLibrary.has(r.id);
     b.toggleAttribute('data-added', added);

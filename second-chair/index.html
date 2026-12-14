@@ -19,11 +19,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/fiv2yhs.css">
-<link rel="stylesheet" href="assets/css/base.css?v=glass15">
+<link rel="stylesheet" href="assets/css/base.css?v=mini16">
 <link rel="stylesheet" href="assets/css/home.css?v=sc14">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/session.js?v=glass15" defer></script>
-<script src="assets/js/home.js?v=sc14" defer></script>
+<script src="assets/js/home.js?v=mini16" defer></script>
 <script src="assets/js/clock.js" defer></script>
 <script src="assets/js/contact.js" defer></script>
 </head>
@@ -267,6 +267,13 @@
             <div class="sca-next" aria-hidden="true"><svg class="ico"><use href="#i-list"/></svg><p><small>Up Next</small><b data-bind="next-title">Low Sun</b><span data-bind="next-artist">Drift Hotel</span></p><svg class="chev"><use href="#i-chevron"/></svg></div>
             <a class="sca-continue" href="#continue" aria-label="Continue on iPhone: try it in Take your music with you, below"><svg aria-hidden="true"><use href="#i-iphone"/></svg>Continue on iPhone</a>
             <p class="sca-caption" aria-hidden="true">Plays this song here from the same point. Your Mac will pause.</p>
+            <!-- The other device's song, paused (app main 8a5bb37): the row under Continue Listening, as Home shows it when the
+                 iPhone has a song of its own. In the app it opens the iPhone's player; here it's part of the picture. -->
+            <div class="sca-other">
+              <div class="sca-other-art"><img class="art" data-phone="art" src="assets/art/tidewater-sm.webp?v=2" alt="" width="48" height="48"></div>
+              <p><span class="sc-source"><svg aria-hidden="true"><use href="#i-iphone"/></svg><span>Paused on iPhone</span></span><b data-phone="title">Tidewater</b><span data-phone="artist">Brennan &amp; Hale</span></p>
+              <svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </div>
           </div>
         </div></div></div>
       </div>
