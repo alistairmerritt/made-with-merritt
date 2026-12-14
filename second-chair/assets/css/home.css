@@ -305,6 +305,7 @@ html:not(.js) .try { display: none; }
 .handover-auto p { margin: 0; max-width: 40rem; color: rgba(243, 238, 230, .78); }
 .handover-auto b { color: #f3eee6; font-weight: 600; }
 .handover-auto + .handover-fine { margin-top: clamp(32px, 4vw, 56px); }
+.handover-auto + .handover-auto { margin-top: clamp(18px, 2.2vw, 28px); }   /* two short notes, one block */
 .handover-fine { margin-top: clamp(64px, 8vw, 112px); padding-top: 18px; border-top: 1px solid var(--rule); font-size: .8125rem; color: rgba(243, 238, 230, .62); }
 .handover-fine a { color: #f3eee6; }
 .handover-fine b { font-weight: 600; }
