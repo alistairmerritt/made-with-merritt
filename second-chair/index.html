@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/fiv2yhs.css">
 <link rel="stylesheet" href="assets/css/base.css?v=mini16">
-<link rel="stylesheet" href="assets/css/home.css?v=sc14">
+<link rel="stylesheet" href="assets/css/home.css?v=fold17">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/session.js?v=glass15" defer></script>
 <script src="assets/js/home.js?v=mini16" defer></script>
@@ -188,7 +188,8 @@
   <section class="controls" aria-labelledby="controls-title">
     <h2 id="controls-title" class="display section-title controls-title"><span>Press it here.</span> <span>It happens there.</span></h2>
     <div class="controls-copy">
-      <p class="lede">Play, pause, skip and scrub from the Lock Screen, Control Centre, StandBy or your Apple Watch, and adjust your Mac’s music volume remotely. Open Second Chair to see what’s coming up and add a song to your library. When the song changes on your Mac, your iPhone follows. Whether you’re at home, at the office or out and about, everything stays in sync as long as both devices are online.</p>
+      <p class="lede">Play, pause, skip and see what’s coming up on your Mac’s music from your iPhone. Add songs to your library or pick up something you were listening to earlier.</p>
+      <p class="lede">Keep your music within reach in Second Chair, on your Lock Screen, in StandBy or on your Apple Watch. At home, at the office or away from your Mac.</p>
       <p class="small controls-note">For the Lock Screen, choose Now Playing or a Live Activity in Second Chair’s settings, or open Second Chair for its own player. Live Activities don’t offer Apple Watch controls, and StandBy controls require an unlocked iPhone.</p>
       <figure class="ctl-mac" aria-label="Second Chair’s menu on the Mac, which follows what you press on the iPhone">
         <div class="mac-menu ctl-menu" data-surface="mac">
@@ -207,10 +208,10 @@
       </figure>
     </div>
     <div class="scene controls-scene" role="group" aria-label="Illustration: an iPhone Lock Screen and an Apple Watch controlling Second Chair on a Mac. The buttons work, on this page only.">
-      <div class="phone phone--portrait ctl-lock" data-surface="iphone">
+      <div class="phone phone--portrait ctl-lock is-app" data-surface="iphone">
         <div class="phone-body"><div class="phone-bezel"><div class="screen">
           <span class="island" aria-hidden="true"></span>
-          <div class="lock-ui">
+          <div class="lock-ui" inert>
             <div class="wall" aria-hidden="true"></div>
             <div class="lock-status" aria-hidden="true"><i class="sig"><b></b><b></b><b></b><b></b></i><svg class="wifi" viewBox="0 0 24 18"><path d="M12 15.6 9.4 13a3.7 3.7 0 0 1 5.2 0zM6.6 10.2a7.6 7.6 0 0 1 10.8 0l-1.6 1.6a5.3 5.3 0 0 0-7.6 0zM3.8 7.4a11.6 11.6 0 0 1 16.4 0l-1.6 1.6a9.3 9.3 0 0 0-13.2 0z"/></svg><i class="bat"></i></div>
             <p class="lock-date" aria-hidden="true" data-clock="date">Thursday 12 November</p>
@@ -238,7 +239,7 @@
           <!-- Second Chair's Home, upright, with the Mac's song (app main 5c2cc67, 14 Dec), laid out from a Simulator
                capture: the source above the song, the seek bar, the controls, the Mac's volume, Up Next, then Continue Listening.
                Its controls drive the same song as the Lock Screen; the Queue and Settings are drawn, not pressed. -->
-          <div class="sc-app" inert>
+          <div class="sc-app">
             <div class="sc-wall" aria-hidden="true"><img class="art sc-bg" data-bind="art" src="assets/art/midnight-rendezvous-sm.webp?v=2" alt="" width="60" height="60"></div>
             <div class="sca-status" aria-hidden="true"><span data-clock="time">18:24</span><span class="sca-icons"><i class="sig"><b></b><b></b><b></b><b></b></i><svg class="wifi" viewBox="0 0 24 18"><path d="M12 15.6 9.4 13a3.7 3.7 0 0 1 5.2 0zM6.6 10.2a7.6 7.6 0 0 1 10.8 0l-1.6 1.6a5.3 5.3 0 0 0-7.6 0zM3.8 7.4a11.6 11.6 0 0 1 16.4 0l-1.6 1.6a9.3 9.3 0 0 0-13.2 0z"/></svg><i class="bat"></i></span></div>
             <div class="sca-head" aria-hidden="true"><b>Second Chair</b><span class="sc-pill sc-glass"><i></i><svg><use href="#i-gear"/></svg></span></div>
@@ -304,13 +305,13 @@
             </div>
           </div></div>
       </div>
-      <!-- What the iPhone shows: the Lock Screen's player, as either Now Playing or a Live Activity (the app's Player
-           Display setting), or Second Chair itself, open. The third is a way of looking, not a third Player Display. -->
+      <!-- What the iPhone shows: Second Chair itself, open (first, and shown first), or the Lock Screen's player, as either
+           Now Playing or a Live Activity (the app's Player Display setting). Second Chair is a way of looking, not a Player Display. -->
       <div class="np-mode">
         <div class="seg" role="group" aria-label="Show the iPhone">
-          <button type="button" aria-pressed="true" data-mode="now">Now Playing</button>
+          <button type="button" aria-pressed="true" data-mode="app">Second Chair</button>
+          <button type="button" aria-pressed="false" data-mode="now">Now Playing</button>
           <button type="button" aria-pressed="false" data-mode="live">Live Activity</button>
-          <button type="button" aria-pressed="false" data-mode="app">Second Chair</button>
         </div>
       </div>
     </div>

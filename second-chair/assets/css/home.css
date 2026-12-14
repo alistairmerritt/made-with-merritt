@@ -231,6 +231,7 @@ html:not(.js) .try { display: none; }
 }
 .controls-title { grid-area: title; margin-bottom: clamp(32px, 4.5vw, 64px); }
 .controls-copy { grid-area: copy; }
+.controls-copy .lede + .lede { margin-top: .7em; }   /* two short paragraphs */
 .controls .lede { margin-top: 0; color: var(--ink-2); }
 .controls-note { margin: 20px 0 0; max-width: 30rem; color: var(--ink-3); text-wrap: pretty; }
 .ctl-mac { margin: clamp(40px, 6vw, 72px) 0 0; }
