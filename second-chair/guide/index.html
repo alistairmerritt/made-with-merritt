@@ -386,7 +386,7 @@
               <li><strong>Stays on your Mac:</strong> the local connection between Second Chair and Music. That’s why macOS asks for local network access. Second Chair shares this connection’s status with your iPhone for the Continue Listening status; playback information travels through the relay as described above.</li>
               <li><strong>Also only on your Mac:</strong> your listening history, and your ListenBrainz token, which is kept in your Mac’s keychain. Neither goes to the relay.</li>
             </ul>
-            <p>The six-digit device pairing code is random, lasts five minutes and works once. After pairing, each device has its own long random key. Unpairing from either side cancels both keys.</p>
+            <p>The six-digit device pairing code is random, lasts five minutes and works once. The QR code holds the same code in a link to this website, after a #, so your browser never sends the code to the website. After pairing, each device has its own long random key. Unpairing from either side cancels both keys.</p>
             <p><strong>This website</strong> uses no site analytics. Its headline typeface comes from Adobe Fonts, so your browser loads it from Adobe, which counts page views for font licensing. If you try the demo with your own song, what you type goes to Apple’s public catalogue search; the artwork and 30-second preview come from Apple.</p>
             <p><strong>Advanced:</strong> to turn off catalogue searches, run this in Terminal on your Mac, then quit and reopen Second Chair:</p>
             <div class="code">
@@ -397,7 +397,7 @@
           </details>
           <details class="more ref" id="limits">
             <summary>Known limits</summary>
-            <p>Second Chair requires an Apple silicon Mac running macOS 14 or later and an iPhone running iOS 27. It follows only Apple’s Music app on the Mac.</p>
+            <p>Second Chair requires an Apple silicon Mac running macOS 14 or later and an iPhone running iOS 27. Intel Macs aren’t supported. It has been tested on macOS 27 on a real Mac, and on macOS 14, 15 and 26 in virtual machines, where some things, such as waking from sleep, can’t be tested. It follows only Apple’s Music app on the Mac.</p>
             <p>You can pair one iPhone with each Mac. Both devices need an internet connection, and your Mac must be awake with Second Chair running.</p>
             <p>A Live Activity lasts up to 8 hours. After that it ends until you open Second Chair or your Mac resumes after a break.</p>
           </details>
