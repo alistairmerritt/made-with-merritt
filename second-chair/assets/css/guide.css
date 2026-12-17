@@ -489,3 +489,11 @@ details.more > ol.plain-steps { padding-left: calc(16px + 1.6em); }
 .gs .gs-cl-foot { max-width: none; }
 /* What you'll need: four across on wide screens (two from 700 px, one below). */
 @media (min-width: 1000px) { .gs-need ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- Pairing: the QR code beside the six digits (Mac 0.6.0, MenuLayout.swift) ----------
+   The QR code is a placeholder that can't be scanned; its own 3-module white border is the tile's padding. */
+.mm-qr-row { justify-self: stretch; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; align-items: center; }
+.mm-qr { display: block; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .1); }
+.mm-qr img { display: block; width: 100%; height: auto; }
+.mm-qr-text { display: grid; gap: 8px; }
+.mm-qr-text > p { margin: 0; }   /* the grid's gap spaces them, as in the app */

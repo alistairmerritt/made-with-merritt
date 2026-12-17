@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/fiv2yhs.css">
 <link rel="stylesheet" href="../assets/css/base.css?v=mini16">
-<link rel="stylesheet" href="../assets/css/guide.css?v=need5">
+<link rel="stylesheet" href="../assets/css/guide.css?v=qr1">
 <script src="../assets/js/guide.js?v=menu" defer></script>
 <script src="../assets/js/clock.js" defer></script>
 </head>
@@ -92,7 +92,7 @@
     <header class="gs-part" id="setup">
       <p class="gs-part-n">Part 1</p>
       <h2 class="gs-part-h">Get connected</h2>
-      <p class="gs-part-what">Four steps to get your Mac’s music onto your iPhone’s Lock Screen.</p>
+      <p class="gs-part-what">Download. Scan. Approve. Listen.</p>
       <ol class="g-map" aria-label="The four steps">
         <li><a href="#mac"><span class="who">Mac</span><b>Install on your Mac</b></a></li>
         <li><a href="#iphone"><span class="who">iPhone</span><b>Install on your iPhone</b></a></li>
@@ -178,29 +178,37 @@
           <p class="gs-step-n" aria-hidden="true">03</p>
           <p class="gs-on" data-on="both"><svg aria-hidden="true"><use href="#i-laptop"/></svg><svg aria-hidden="true"><use href="#i-iphone"/></svg>On your Mac and iPhone</p>
           <h3 id="pair-h" class="gs-h">Pair your devices</h3>
-          <p class="gs-do">Second Chair shows a pairing code on your Mac. Type it in Second Chair on your iPhone, then allow the connection on your Mac.</p>
+          <p class="gs-do">Second Chair shows a pairing code on your Mac. Scan it with your iPhone’s Camera, then allow the connection on your Mac.</p>
           <ol class="gs-seq">
             <li id="step-3a"><span class="gs-dev">Mac</span><span>Click the music note and choose <kbd class="ui">Pair iPhone…</kbd></span></li>
-            <li id="step-3b"><span class="gs-dev">iPhone</span><span>Type the six-digit code.</span></li>
+            <li id="step-3b"><span class="gs-dev">iPhone</span><span>Point the Camera at the code, then tap the link that appears.</span></li>
             <li id="step-3c"><span class="gs-dev">Mac</span><span>When the menu says your iPhone <span class="says">wants to show this Mac’s music.</span>, click <kbd class="ui">Allow</kbd>.</span></li>
           </ol>
           <details class="more">
             <summary>More detail</summary>
             <ul class="plain">
+              <li><strong>No camera, or scanning doesn’t work?</strong> Open Second Chair on your iPhone and type the six digits shown on your Mac instead.</li>
+              <li><strong>Scanning opens Safari?</strong> Install Second Chair on your iPhone first, then scan again.</li>
               <li><strong>Code expired?</strong> A code lasts five minutes and works once. Choose <span class="ui">Pair iPhone…</span> again for a new one.</li>
               <li><strong>One iPhone per Mac.</strong> You can pair one iPhone with each Mac.</li>
             </ul>
           </details>
         </div>
-        <!-- Illustration of the pairing cards in Second Chair's menu, Mac 0.3.9 (MenuLayout.swift). -->
+        <!-- Illustration of the pairing cards in Second Chair's menu, Mac 0.6.0 (MenuLayout.swift): the QR code beside the six digits. The QR code is a placeholder that can't be scanned (assets/img/qr-placeholder.svg). -->
         <figure class="fig">
           <div class="fig-stage paper fig-pair fig-pair--mac" aria-hidden="true">
             <div class="pair-a"><p class="pair-tag">1 · Mac</p>
               <div class="mac-menu">
                 <div class="mm-card" style="margin-top:0">
                   <div class="mm-card-label"><svg><use href="#i-iphone"/></svg>iPhone pairing code</div>
-                  <p class="mm-code">482 916</p>
-                  <p>Type this in Second Chair on your iPhone. Expires in 4:37.</p>
+                  <div class="mm-qr-row">
+                    <span class="mm-qr"><img src="../assets/img/qr-placeholder.svg" alt="" width="104" height="104"></span>
+                    <div class="mm-qr-text">
+                      <p>Scan with your iPhone’s Camera, or type this code in Second Chair.</p>
+                      <p class="mm-code">482 916</p>
+                      <p>Expires in 4:37.</p>
+                    </div>
+                  </div>
                 </div>
                 <div class="mm-foot"><i></i>Online · No iPhone paired<svg><use href="#i-gear"/></svg></div>
               </div>
@@ -215,7 +223,7 @@
               </div>
             </div>
           </div>
-          <figcaption><b>The code on your Mac,</b> then Allow, once you’ve typed it on your iPhone. <span class="illus">Illustration</span></figcaption>
+          <figcaption><b>The code on your Mac,</b> then Allow, once you’ve scanned it with your iPhone. <span class="illus">Illustration</span></figcaption>
         </figure>
       </div>
     </section>
