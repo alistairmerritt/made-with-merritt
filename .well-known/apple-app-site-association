@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["75C9BJRQXZ.com.alistairmerritt.MusicStandBy"],
+        "components": [
+          { "/": "/second-chair/pair/*", "comment": "Pairing links from the Mac's QR code" },
+          { "/": "/second-chair/pair", "comment": "The same without the trailing slash" }
+        ]
+      }
+    ]
+  }
+}
