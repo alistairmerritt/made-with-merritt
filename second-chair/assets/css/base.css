@@ -546,64 +546,71 @@ a.fn:hover { text-decoration: underline; }
 .sca-icons .sig b:nth-child(1) { height: 35%; } .sca-icons .sig b:nth-child(2) { height: 55%; } .sca-icons .sig b:nth-child(3) { height: 77%; } .sca-icons .sig b:nth-child(4) { height: 100%; }
 .sca-icons .wifi { width: 4cqw; height: 3cqw; fill: #fff; }
 .sca-icons .bat { display: block; width: 6.2cqw; height: 3cqw; border-radius: .9cqw; background: linear-gradient(90deg, #fff 70%, rgba(255, 255, 255, .35) 70%); }
-.sca-head { position: absolute; left: 5.2%; right: 5.1%; top: 11.2%; translate: 0 -50%; display: flex; align-items: center; justify-content: space-between; }
-.sca-head b { font: 700 8.46cqw/1 var(--sans); font-variation-settings: "opsz" 34; }   /* Large Title, bold */
-.sca-head .sc-pill { width: 15.3cqw; height: 8.6cqw; gap: 3.6cqw; }
+.sca-head { position: absolute; left: 5.2%; right: 5.1%; top: 11.28%; translate: 0 -50%; display: flex; align-items: center; justify-content: space-between; }
+.sca-head b { font: 700 7.46cqw/1 var(--sans); font-variation-settings: "opsz" 30; }   /* 30 pt bold (HomeHeader, app main f599686) */
+.sca-head .sc-pill { width: 14.76cqw; height: 8.46cqw; gap: 2.24cqw; }   /* 34 pt tall; 9 pt from the dot to the cog */
 .sca-head .sc-pill i { width: 2cqw; height: 2cqw; }
 .sca-head .sc-pill svg { width: 4.8cqw; height: 4.8cqw; }
-.sca-song { position: absolute; left: 5%; right: 5%; top: 18.1%; display: flex; gap: 4.3cqw; align-items: flex-start; }
-.sca-art { flex: none; width: 31.7cqw; aspect-ratio: 1; border-radius: 1.6cqw; overflow: hidden; background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 .12cqw rgba(255, 255, 255, .12); }
-.sca-meta { flex: 1; min-width: 0; padding-right: 8cqw; }
-.sca-meta .sc-source { margin-top: .63cqw; font-size: 2.99cqw; line-height: 1.333; font-variation-settings: "opsz" 12; }   /* Caption, semibold */
-.sca-meta b, .sca-meta > span { display: block; font: 400 4.98cqw/1.25 var(--sans); font-variation-settings: "opsz" 28; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* Title 3 */
-.sca-meta b { margin-top: 2.15cqw; font-weight: 600; }
-.sca-meta .album { font-size: 4.23cqw; line-height: 1.294; font-variation-settings: "opsz" 17; letter-spacing: -.025em; color: rgba(255, 255, 255, .45); }   /* Body */
-.sca-lib { position: absolute; right: -1.9cqw; top: 11.4cqw; width: 9cqw; height: 9cqw; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; background: none; color: #fff; }
+/* The song (SongBlock, app main f599686, 19 December): a 144 pt cover, 35.7% of the width, with an 11 pt corner, 16 pt from
+   four lines centred on it: where it is (Footnote, semibold), the title (Title 3, semibold, up to two lines) with + on its first
+   line, the artist (19 pt) and the album (Callout, up to two lines). Quieter words are white at 68% (secondInk). */
+.sca-song { position: absolute; left: 5%; right: 5%; top: 17.73%; display: flex; gap: 3.98cqw; align-items: center; }
+.sca-art { flex: none; width: 35.82cqw; aspect-ratio: 1; border-radius: calc(var(--px) * 33); overflow: hidden; background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 .12cqw rgba(255, 255, 255, .12); }
+.sca-meta { position: relative; flex: 1; min-width: 0; }
+.sca-meta .sc-source { margin: 0 0 calc(var(--px) * 5); font-size: 3.23cqw; line-height: 1.385; font-variation-settings: "opsz" 13; color: rgba(255, 255, 255, .68); }   /* Footnote, semibold */
+.sca-meta b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding-right: calc(var(--px) * 115.5); font: 600 4.98cqw/1.25 var(--sans); font-variation-settings: "opsz" 28; }   /* Title 3, semibold; room for + */
+.sca-meta > span { display: block; margin-top: calc(var(--px) * 3); font: 400 4.73cqw/1.193 var(--sans); font-variation-settings: "opsz" 19; letter-spacing: -.024em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* 19 pt */
+.sca-meta .album { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; margin-top: calc(var(--px) * 9); font-size: 3.98cqw; line-height: 1.3125; font-variation-settings: "opsz" 16; letter-spacing: -.019em; color: rgba(255, 255, 255, .68); }   /* Callout */
+.sca-lib { position: absolute; right: -2.48cqw; top: 4.4cqw; width: 9cqw; height: 9cqw; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; background: none; color: #fff; }   /* centred 7 pt above the title's first baseline, its glyph on the margin */
 .sca-lib svg { width: 5.75cqw; height: 5.75cqw; }
-.sca-scrub { position: absolute; left: 5%; right: 5%; top: calc(38.2% - .87cqw); }
+.sca-scrub { position: absolute; left: 5%; right: 5%; top: calc(38.96% - .87cqw); }
 .sc-app .ios-bar { height: 1.74cqw; border-radius: 1cqw; background: rgba(255, 255, 255, .26); }
 .sc-app .ios-bar i { background: rgba(255, 255, 255, .9); }
 .sc-app .np-scrub, .sc-app .vol-track { position: relative; }
 .sc-app .np-scrub:hover .ios-bar, .sc-app .vol-track:hover .ios-bar { transform: scaleY(1.4); }
 .sc-app .ios-bar { transition: transform .25s var(--ease); }
 .sca-times { display: flex; justify-content: space-between; margin-top: 2.85cqw; font: 500 2.99cqw/1 var(--sans); font-variation-settings: "opsz" 12; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .55); }
-.sca-controls { position: absolute; left: 0; right: 0; top: 46.05%; translate: 0 -50%; display: flex; justify-content: center; gap: 9cqw; }
+.sca-controls { position: absolute; left: 0; right: 0; top: 46.6%; translate: 0 -50%; display: flex; justify-content: center; gap: 9cqw; }
 .sca-controls .ios-btn { width: 18cqw; height: 18cqw; }
 .sca-controls .ios-btn svg { width: 12cqw; height: 12cqw; }
 .sca-controls .ios-btn.pp svg { width: 12.4cqw; height: 12.4cqw; }
-.sca-vol { position: absolute; left: 4.4%; right: 4.6%; top: 54.05%; translate: 0 -50%; display: flex; align-items: center; gap: 3.1cqw; }
+.sca-vol { position: absolute; left: 4.06%; right: 3.86%; top: 54.3%; translate: 0 -50%; display: flex; align-items: center; }
+.sca-vol .vol-track { margin: 0 calc(var(--px) * 47) 0 calc(var(--px) * 27.5); }   /* the line starts on Up Next's words' edge */
 .sca-vol .ico { flex: none; width: 5.6cqw; height: 5.6cqw; fill: rgba(255, 255, 255, .55); }
-.sca-vol .ios-bar { height: 1.63cqw; }
-.sca-next { position: absolute; left: 5.4%; right: 5%; top: 59.22%; display: flex; align-items: center; gap: 2.4cqw; }
-.sca-next .ico { flex: none; width: 4.8cqw; height: 4.8cqw; color: rgba(255, 255, 255, .62); }
+.sca-vol .ios-bar { height: 1.24cqw; }   /* 5 pt: thinner than Apple Music's 7, as agreed */
+.sca-next { position: absolute; left: 4.35%; right: 3.67%; top: 58.84%; display: flex; align-items: flex-start; gap: 2.45cqw; }
+.sca-next .ico { flex: none; width: 5.13cqw; height: 5.13cqw; margin-top: calc(var(--px) * 58); color: rgba(255, 255, 255, .68); }
 .sca-next p { flex: 1; min-width: 0; margin: 0; }
 .sca-next small, .sca-next b, .sca-next span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sca-next small { font: 600 3.23cqw/1.385 var(--sans); font-variation-settings: "opsz" 13; letter-spacing: -.006em; color: rgba(255, 255, 255, .55); }   /* Footnote, semibold */
-.sca-next b { margin-top: -.3cqw; font: 600 3.98cqw/1.3125 var(--sans); font-variation-settings: "opsz" 16; letter-spacing: -.019em; }   /* Callout */
-.sca-next span { font: 400 3.98cqw/1.3125 var(--sans); font-variation-settings: "opsz" 16; letter-spacing: -.019em; color: rgba(255, 255, 255, .55); }
-.sca-next .chev { flex: none; width: 3.8cqw; height: 3.8cqw; color: rgba(255, 255, 255, .4); }
+.sca-next small { font: 600 3.23cqw/1.385 var(--sans); font-variation-settings: "opsz" 13; letter-spacing: -.006em; color: rgba(255, 255, 255, .68); }   /* Footnote, semibold */
+.sca-next b { margin-top: calc(var(--px) * 3); font: 600 3.98cqw/1.3125 var(--sans); font-variation-settings: "opsz" 16; letter-spacing: -.019em; }   /* Callout, semibold */
+.sca-next span { margin-top: calc(var(--px) * -3); font: 400 3.73cqw/1.333 var(--sans); font-variation-settings: "opsz" 15; letter-spacing: -.016em; color: rgba(255, 255, 255, .68); }   /* Subheadline */
+.sca-next .chev { flex: none; width: 4.48cqw; height: 4.48cqw; margin-top: calc(var(--px) * 62.5); color: rgba(255, 255, 255, .5); }
 .sca-continue {
-  position: absolute; left: 5%; right: 5%; top: 72.88%; height: 12.3cqw; display: flex; align-items: center; justify-content: center; gap: 2.1cqw;   /* raised for the iPhone's row below */
+  position: absolute; left: 5%; right: 5%; top: 72.25%; height: 12.3cqw; display: flex; align-items: center; justify-content: center; gap: 2.1cqw;   /* raised for the iPhone's row below */
   border-radius: 999px; background: #0a8cff; color: #fff; font: 500 4.23cqw/1 var(--sans); font-variation-settings: "opsz" 17; letter-spacing: -.025em; text-decoration: none;
 }
 .sca-continue svg { width: 5.4cqw; height: 5.4cqw; fill: currentColor; }
-.sca-caption { position: absolute; left: 10%; right: 10%; top: 79.29%; margin: 0; text-align: center; font: 400 3.23cqw/1.385 var(--sans); font-variation-settings: "opsz" 13; letter-spacing: .02em; color: rgba(255, 255, 255, .55); }   /* Footnote: iOS sets 13 pt wider than the browser's smallest optical size */
-/* The iPhone's own song, paused: SessionRow in the app (main 8a5bb37). A 48 pt cover, 12 pt apart from three lines
-   (Caption semibold, then Subheadline semibold and Subheadline), padded 10 pt (16 on the right), on the system's tertiary fill
+.sca-open { position: absolute; left: 5%; right: 5%; top: 79.37%; height: calc(var(--px) * 132); margin: 0; display: flex; align-items: center; justify-content: center; gap: calc(var(--px) * 12); font: 400 3.98cqw/1 var(--sans); font-variation-settings: "opsz" 16; letter-spacing: -.019em; color: rgba(255, 255, 255, .68); }   /* Callout; drawn, not pressed */
+.sca-open svg { flex: none; width: 4.1cqw; height: 4.1cqw; margin-left: calc(var(--px) * -4); translate: 0 calc(var(--px) * -2); }   /* arrow.up.forward, small, medium weight */
+/* The iPhone's own song, paused: SessionCard in the app (main f599686). A 54 pt cover with an 8 pt corner, 12 pt apart from
+   three lines (Footnote semibold, then Subheadline semibold and Subheadline), padded 10 pt (16 on the right), on white at 9%
    with an 18 pt corner; a chevron pointing up. The lines stack at their fonts' natural height, 1 pt apart, as a VStack does.
-   Measured off the capture: 219 px tall, its top at 84.93%. */
+   Measured off the capture: 222 px tall, its top at 85.85%. */
 .sca-other {
-  position: absolute; left: 5%; right: 5%; top: 84.93%; height: calc(var(--px) * 219); display: flex; align-items: center;
+  position: absolute; left: 5%; right: 5%; top: 85.85%; height: calc(var(--px) * 222); display: flex; align-items: center;
   gap: calc(var(--px) * 36); padding: 0 calc(var(--px) * 48) 0 calc(var(--px) * 30); box-sizing: border-box;
-  border-radius: calc(var(--px) * 54); background: rgba(118, 118, 128, .24);
+  border-radius: calc(var(--px) * 54); background: rgba(255, 255, 255, .09);
 }
-.sca-other-art { flex: none; width: calc(var(--px) * 144); aspect-ratio: 1; border-radius: calc(var(--px) * 22); overflow: hidden; background: rgba(255, 255, 255, .08); }
+.sca-other-art { flex: none; width: calc(var(--px) * 162); aspect-ratio: 1; border-radius: calc(var(--px) * 24); overflow: hidden; background: rgba(255, 255, 255, .08); }
 .sca-other-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sca-other p { flex: 1; min-width: 0; margin: 0; }
-.sca-other .sc-source { font-size: 2.99cqw; line-height: 1.193; font-variation-settings: "opsz" 12; color: rgba(255, 255, 255, .6); }
+.sca-other .sc-source { margin-bottom: calc(var(--px) * 3); font-size: 3.23cqw; line-height: 1.385; font-variation-settings: "opsz" 13; color: rgba(255, 255, 255, .68); }   /* Footnote, semibold */
 .sca-other b, .sca-other p > span:last-child { display: block; margin-top: calc(var(--px) * 3); font: 600 3.73cqw/1.193 var(--sans); font-variation-settings: "opsz" 15; letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sca-other p > span:last-child { font-weight: 400; color: rgba(255, 255, 255, .6); }
-.sca-other .chev { flex: none; width: calc(var(--px) * 46); height: calc(var(--px) * 46); color: rgba(255, 255, 255, .32); rotate: -90deg; }
+.sca-other p > span:last-child { font-weight: 400; color: rgba(255, 255, 255, .68); }
+.sca-other p { translate: 0 calc(var(--px) * -4); }
+.sca-other .sc-source { gap: .48em; } .sca-other .sc-source svg { width: 1.02em; height: 1.02em; margin-left: calc(var(--px) * -4); }   /* the symbol at its small scale, the line keeping the words' height */
+.sca-other .chev { flex: none; width: calc(var(--px) * 46); height: calc(var(--px) * 46); color: rgba(255, 255, 255, .5); rotate: -90deg; }
 
 /* ---- Apple Watch Ultra 4: rendered case, band, watchOS Now Playing ---- */
 /* Apple Watch Ultra, 49 mm, natural titanium, with a tan Alpine Loop: Apple's front-on product photo
