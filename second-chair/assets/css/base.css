@@ -512,8 +512,8 @@ a.fn:hover { text-decoration: underline; }
 .scl-art img, .sca-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .scl-meta { position: absolute; left: 50.34%; right: 7.2%; top: 0; height: 100%; text-align: center; pointer-events: none; }
 .scl-meta b, .scl-meta span { position: absolute; left: 0; right: 0; display: block; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.scl-meta b { top: calc(16.5% - .15em); font: 700 3.78cqw/1 var(--sans); font-variation-settings: "opsz" 33; }
-.scl-meta span { top: calc(27.2% - .15em); font: 400 2.4cqw/1 var(--sans); font-variation-settings: "opsz" 28; color: rgba(255, 255, 255, .42); }
+.scl-meta b { top: calc(16.35% - .15em); font: 700 3.4cqw/1 var(--sans); font-variation-settings: "opsz" 30; }   /* 29.7 pt beside the cover (app #110) */
+.scl-meta span { top: calc(26.3% - .15em); font: 400 2.52cqw/1 var(--sans); font-variation-settings: "opsz" 22; color: rgba(255, 255, 255, .54); }   /* 22 pt */
 .scl-scrub { position: absolute; left: 50.34%; right: 7.2%; top: 45.02%; }
 .sc-land .ios-bar { height: calc(var(--px) * 21); border-radius: 999px; background: rgba(255, 255, 255, .26); }
 .sc-land .ios-bar i { background: rgba(255, 255, 255, .92); }
@@ -547,69 +547,60 @@ a.fn:hover { text-decoration: underline; }
 .sca-icons .wifi { width: 4cqw; height: 3cqw; fill: #fff; }
 .sca-icons .bat { display: block; width: 6.2cqw; height: 3cqw; border-radius: .9cqw; background: linear-gradient(90deg, #fff 70%, rgba(255, 255, 255, .35) 70%); }
 .sca-head { position: absolute; left: 5.2%; right: 5.1%; top: 11.28%; translate: 0 -50%; display: flex; align-items: center; justify-content: space-between; }
-.sca-head b { font: 700 7.46cqw/1 var(--sans); font-variation-settings: "opsz" 30; }   /* 30 pt bold (HomeHeader, app main f599686) */
+.sca-head b { font: 700 6.72cqw/1 var(--sans); font-variation-settings: "opsz" 28; }   /* 27 pt bold (app main 1d6d4fd) */
 .sca-head .sc-pill { width: 14.76cqw; height: 8.46cqw; gap: 2.24cqw; }   /* 34 pt tall; 9 pt from the dot to the cog */
 .sca-head .sc-pill i { width: 2cqw; height: 2cqw; }
 .sca-head .sc-pill svg { width: 4.8cqw; height: 4.8cqw; }
-/* The song (SongBlock, app main f599686, 19 December): a 144 pt cover, 35.7% of the width, with an 11 pt corner, 16 pt from
-   four lines centred on it: where it is (Footnote, semibold), the title (Title 3, semibold, up to two lines) with + on its first
-   line, the artist (19 pt) and the album (Callout, up to two lines). Quieter words are white at 68% (secondInk). */
-.sca-song { position: absolute; left: 5%; right: 5%; top: 17.73%; display: flex; gap: 3.98cqw; align-items: center; }
-.sca-art { flex: none; width: 35.82cqw; aspect-ratio: 1; border-radius: calc(var(--px) * 33); overflow: hidden; background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 .12cqw rgba(255, 255, 255, .12); }
-.sca-meta { position: relative; flex: 1; min-width: 0; }
-.sca-meta .sc-source { margin: 0 0 calc(var(--px) * 5); font-size: 3.23cqw; line-height: 1.385; font-variation-settings: "opsz" 13; color: rgba(255, 255, 255, .68); }   /* Footnote, semibold */
-.sca-meta b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding-right: calc(var(--px) * 115.5); font: 600 4.98cqw/1.25 var(--sans); font-variation-settings: "opsz" 28; }   /* Title 3, semibold; room for + */
-.sca-meta > span { display: block; margin-top: calc(var(--px) * 3); font: 400 4.73cqw/1.193 var(--sans); font-variation-settings: "opsz" 19; letter-spacing: -.024em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* 19 pt */
-.sca-meta .album { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; margin-top: calc(var(--px) * 9); font-size: 3.98cqw; line-height: 1.3125; font-variation-settings: "opsz" 16; letter-spacing: -.019em; color: rgba(255, 255, 255, .68); }   /* Callout */
-.sca-lib { position: absolute; right: -2.48cqw; top: 4.4cqw; width: 9cqw; height: 9cqw; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; background: none; color: #fff; }   /* centred 7 pt above the title's first baseline, its glyph on the margin */
-.sca-lib svg { width: 5.75cqw; height: 5.75cqw; }
-.sca-scrub { position: absolute; left: 5%; right: 5%; top: calc(38.96% - .87cqw); }
+/* Home upright as two contained players (app main 1d6d4fd, 21 December; Artwork Layout: Large). Measured off an iPhone 18 Pro
+   Simulator capture, 1206 px wide, in its pixels (--px). The cards are the artwork's colour lifted by white at 8.5%, with no
+   edge; the open card's corner is the cover's 14 pt plus its 20 pt inset. Quieter words are white at about 68%. */
+.sca-card, .sca-other { position: absolute; left: calc(var(--px) * 89.6); width: calc(var(--px) * 1028); background: rgba(255, 255, 255, .085); }
+.sca-card { top: calc(var(--px) * 397); height: calc(var(--px) * 1870); border-radius: calc(var(--px) * 102); }
+.sca-where { position: absolute; left: calc(var(--px) * 150); top: calc(var(--px) * 471); translate: 0 -50%; gap: calc(var(--px) * 24); font-size: 3.23cqw; line-height: 1.385; font-variation-settings: "opsz" 13; color: rgba(255, 255, 255, .67); }   /* Footnote, semibold */
+.sca-where svg { width: calc(var(--px) * 48); height: calc(var(--px) * 48); }
+.sca-apple { position: absolute; left: calc(var(--px) * 1029); top: calc(var(--px) * 471); translate: -50% -50%; width: calc(var(--px) * 56); height: calc(var(--px) * 56); color: rgba(255, 255, 255, .61); }   /* arrow.up.forward.app */
+.sca-art { position: absolute; left: calc(var(--px) * 148.6); top: calc(var(--px) * 535); width: calc(var(--px) * 909); aspect-ratio: 1; border-radius: calc(var(--px) * 42); overflow: hidden; background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 .12cqw rgba(255, 255, 255, .12); }
+.sca-words { position: absolute; left: calc(var(--px) * 148.6); right: calc(var(--px) * 149); top: calc(var(--px) * 1506); }
+.sca-words b, .sca-words > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 600 4.23cqw/1 var(--sans); font-variation-settings: "opsz" 17; letter-spacing: -.025em; }   /* Headline */
+.sca-words > span { margin-top: calc(var(--px) * 13); font-weight: 400; color: rgba(255, 255, 255, .7); }   /* Body; baselines 64 px apart */
+.sca-scrub { position: absolute; left: calc(var(--px) * 150); right: calc(var(--px) * 149); top: calc(var(--px) * 1703); translate: 0 -50%; display: grid; grid-template-columns: calc(var(--px) * 153) 1fr calc(var(--px) * 154); align-items: center; }
+.sca-t { font: 500 2.99cqw/1 var(--sans); font-variation-settings: "opsz" 12; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .53); }
+.sca-t:last-child { text-align: right; }
 .sc-app .ios-bar { height: 1.74cqw; border-radius: 1cqw; background: rgba(255, 255, 255, .26); }
 .sc-app .ios-bar i { background: rgba(255, 255, 255, .9); }
 .sc-app .np-scrub, .sc-app .vol-track { position: relative; }
 .sc-app .np-scrub:hover .ios-bar, .sc-app .vol-track:hover .ios-bar { transform: scaleY(1.4); }
 .sc-app .ios-bar { transition: transform .25s var(--ease); }
-.sca-times { display: flex; justify-content: space-between; margin-top: 2.85cqw; font: 500 2.99cqw/1 var(--sans); font-variation-settings: "opsz" 12; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .55); }
-.sca-controls { position: absolute; left: 0; right: 0; top: 46.6%; translate: 0 -50%; display: flex; justify-content: center; gap: 9cqw; }
-.sca-controls .ios-btn { width: 18cqw; height: 18cqw; }
-.sca-controls .ios-btn svg { width: 12cqw; height: 12cqw; }
-.sca-controls .ios-btn.pp svg { width: 12.4cqw; height: 12.4cqw; }
-.sca-vol { position: absolute; left: 4.06%; right: 3.86%; top: 54.3%; translate: 0 -50%; display: flex; align-items: center; }
-.sca-vol .vol-track { margin: 0 calc(var(--px) * 47) 0 calc(var(--px) * 27.5); }   /* the line starts on Up Next's words' edge */
-.sca-vol .ico { flex: none; width: 5.6cqw; height: 5.6cqw; fill: rgba(255, 255, 255, .55); }
-.sca-vol .ios-bar { height: 1.24cqw; }   /* 5 pt: thinner than Apple Music's 7, as agreed */
-.sca-next { position: absolute; left: 4.35%; right: 3.67%; top: 58.84%; display: flex; align-items: flex-start; gap: 2.45cqw; }
-.sca-next .ico { flex: none; width: 5.13cqw; height: 5.13cqw; margin-top: calc(var(--px) * 58); color: rgba(255, 255, 255, .68); }
-.sca-next p { flex: 1; min-width: 0; margin: 0; }
-.sca-next small, .sca-next b, .sca-next span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sca-next small { font: 600 3.23cqw/1.385 var(--sans); font-variation-settings: "opsz" 13; letter-spacing: -.006em; color: rgba(255, 255, 255, .68); }   /* Footnote, semibold */
-.sca-next b { margin-top: calc(var(--px) * 3); font: 600 3.98cqw/1.3125 var(--sans); font-variation-settings: "opsz" 16; letter-spacing: -.019em; }   /* Callout, semibold */
-.sca-next span { margin-top: calc(var(--px) * -3); font: 400 3.73cqw/1.333 var(--sans); font-variation-settings: "opsz" 15; letter-spacing: -.016em; color: rgba(255, 255, 255, .68); }   /* Subheadline */
-.sca-next .chev { flex: none; width: 4.48cqw; height: 4.48cqw; margin-top: calc(var(--px) * 62.5); color: rgba(255, 255, 255, .5); }
+.sca-controls { position: absolute; left: 0; right: 0; top: calc(var(--px) * 1831); height: 0; }
+.sca-controls > * { position: absolute; top: 0; translate: -50% -50%; }
+.sca-controls .ios-btn { width: 16cqw; height: 16cqw; }
+.sca-prev { left: calc(var(--px) * 386); } .sca-controls .pp { left: calc(var(--px) * 603); } .sca-nextbtn { left: calc(var(--px) * 819); }
+.sca-controls .sca-prev svg, .sca-controls .sca-nextbtn svg { width: calc(var(--px) * 128); height: calc(var(--px) * 128); }
+.sca-controls .pp svg { width: calc(var(--px) * 135); height: calc(var(--px) * 135); }
+.sca-lib { left: calc(var(--px) * 179); width: 11cqw; height: 11cqw; display: grid; place-items: center; border: 0; padding: 0; border-radius: 50%; background: none; color: rgba(255, 255, 255, .72); }
+.sca-lib svg { width: calc(var(--px) * 80); height: calc(var(--px) * 80); }
+.sca-queue { left: calc(var(--px) * 1026); width: calc(var(--px) * 76); height: calc(var(--px) * 76); color: rgba(255, 255, 255, .71); }
+.sca-vol { position: absolute; left: calc(var(--px) * 136); right: calc(var(--px) * 151); top: calc(var(--px) * 1960); translate: 0 -50%; display: flex; align-items: center; }
+.sca-vol .vol-track { margin: 0 calc(var(--px) * 40) 0 calc(var(--px) * 30); }
+.sca-vol .ico { flex: none; width: calc(var(--px) * 54); height: calc(var(--px) * 54); fill: rgba(255, 255, 255, .5); }
+.sca-vol .ico:last-child { width: calc(var(--px) * 70); height: calc(var(--px) * 70); }
+.sca-vol .ios-bar { height: calc(var(--px) * 15); }   /* 5 pt: thinner than Apple Music's 7, as agreed */
 .sca-continue {
-  position: absolute; left: 5%; right: 5%; top: 72.25%; height: 12.3cqw; display: flex; align-items: center; justify-content: center; gap: 2.1cqw;   /* raised for the iPhone's row below */
+  position: absolute; left: calc(var(--px) * 148.6); width: calc(var(--px) * 909); top: calc(var(--px) * 2049); height: calc(var(--px) * 147);
+  display: flex; align-items: center; justify-content: center; gap: 2.1cqw;
   border-radius: 999px; background: #0a8cff; color: #fff; font: 500 4.23cqw/1 var(--sans); font-variation-settings: "opsz" 17; letter-spacing: -.025em; text-decoration: none;
 }
 .sca-continue svg { width: 5.4cqw; height: 5.4cqw; fill: currentColor; }
-.sca-open { position: absolute; left: 5%; right: 5%; top: 79.37%; height: calc(var(--px) * 132); margin: 0; display: flex; align-items: center; justify-content: center; gap: calc(var(--px) * 12); font: 400 3.98cqw/1 var(--sans); font-variation-settings: "opsz" 16; letter-spacing: -.019em; color: rgba(255, 255, 255, .68); }   /* Callout; drawn, not pressed */
-.sca-open svg { flex: none; width: 4.1cqw; height: 4.1cqw; margin-left: calc(var(--px) * -4); translate: 0 calc(var(--px) * -2); }   /* arrow.up.forward, small, medium weight */
-/* The iPhone's own song, paused: SessionCard in the app (main f599686). A 54 pt cover with an 8 pt corner, 12 pt apart from
-   three lines (Footnote semibold, then Subheadline semibold and Subheadline), padded 10 pt (16 on the right), on white at 9%
-   with an 18 pt corner; a chevron pointing up. The lines stack at their fonts' natural height, 1 pt apart, as a VStack does.
-   Measured off the capture: 222 px tall, its top at 85.85%. */
-.sca-other {
-  position: absolute; left: 5%; right: 5%; top: 85.85%; height: calc(var(--px) * 222); display: flex; align-items: center;
-  gap: calc(var(--px) * 36); padding: 0 calc(var(--px) * 48) 0 calc(var(--px) * 30); box-sizing: border-box;
-  border-radius: calc(var(--px) * 54); background: rgba(255, 255, 255, .09);
-}
-.sca-other-art { flex: none; width: calc(var(--px) * 162); aspect-ratio: 1; border-radius: calc(var(--px) * 24); overflow: hidden; background: rgba(255, 255, 255, .08); }
+/* The iPhone's song, folded: a 48 pt cover, three lines (Footnote semibold, Subheadline semibold, Subheadline) and a chevron
+   pointing up, on the same ground with a 33 pt corner. */
+.sca-other { top: calc(var(--px) * 2308); height: calc(var(--px) * 234); border-radius: calc(var(--px) * 99); display: flex; align-items: center; gap: calc(var(--px) * 36); padding: 0 calc(var(--px) * 60) 0 calc(var(--px) * 59); box-sizing: border-box; }
+.sca-other-art { flex: none; width: calc(var(--px) * 144); aspect-ratio: 1; border-radius: calc(var(--px) * 30); overflow: hidden; background: rgba(255, 255, 255, .08); }
 .sca-other-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sca-other p { flex: 1; min-width: 0; margin: 0; }
-.sca-other .sc-source { margin-bottom: calc(var(--px) * 3); font-size: 3.23cqw; line-height: 1.385; font-variation-settings: "opsz" 13; color: rgba(255, 255, 255, .68); }   /* Footnote, semibold */
-.sca-other b, .sca-other p > span:last-child { display: block; margin-top: calc(var(--px) * 3); font: 600 3.73cqw/1.193 var(--sans); font-variation-settings: "opsz" 15; letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sca-other p > span:last-child { font-weight: 400; color: rgba(255, 255, 255, .68); }
-.sca-other p { translate: 0 calc(var(--px) * -4); }
-.sca-other .sc-source { gap: .48em; } .sca-other .sc-source svg { width: 1.02em; height: 1.02em; margin-left: calc(var(--px) * -4); }   /* the symbol at its small scale, the line keeping the words' height */
+.sca-other .sc-source { gap: .48em; margin-bottom: calc(var(--px) * 3); font-size: 3.23cqw; line-height: 1.385; font-variation-settings: "opsz" 13; color: rgba(255, 255, 255, .67); }
+.sca-other .sc-source svg { width: 1.02em; height: 1.02em; margin-left: calc(var(--px) * -4); }
+.sca-other b, .sca-other p > span:last-child { display: block; font: 600 3.73cqw/1.193 var(--sans); font-variation-settings: "opsz" 15; letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sca-other p > span:last-child { margin-top: calc(var(--px) * 3); font-weight: 400; color: rgba(255, 255, 255, .69); }
 .sca-other .chev { flex: none; width: calc(var(--px) * 46); height: calc(var(--px) * 46); color: rgba(255, 255, 255, .5); rotate: -90deg; }
 
 /* ---- Apple Watch Ultra 4: rendered case, band, watchOS Now Playing ---- */
