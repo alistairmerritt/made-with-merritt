@@ -7,11 +7,11 @@
  *  THE MECHANISM  The phone is one rigid thing. Its angle decides everything else about it: where it stands, how wide it
  *  looks, its slant, its corners, its light. Only the angle is animated, so its parts can't drift out of step.
  *
- *  HOW IT SITS  The tile's picture (a JPEG with the whole composition in it) is never touched. This draws a vector mark
+ *  HOW IT SITS  The tile's picture (a JPEG with the icon in the middle) is never touched. This draws a vector mark
  *  exactly over the one in the picture, on a small patch of the icon's own background. If this file doesn't load, the
  *  picture doesn't load, or the visitor prefers reduced motion, nothing is drawn and the picture is what they see.
  *
- *  USE  <div class="mwm-card-image" data-second-chair-mark="assets/second-chair-card.jpg" ...>
+ *  USE  <div class="mwm-card-image" data-second-chair-mark="assets/second-chair-card-icon.jpg" ...>
  *  It mounts itself on every element with that attribute (its value is the picture to wait for).
  *  By hand: const mark = SecondChairMark.mount(element); ... mark.destroy();
  */
@@ -49,13 +49,13 @@
     stick: 0,          // 1: while it is on the screen, the play foreshortens with the phone. 0: it stays flat
     light: 0           // 1: the phone lightens as it faces us and darkens edge-on. 0: flat colour
   };
-  /* Where the icon is in the picture (1200 x 900), measured against the picture itself. */
-  const PICTURE = { width: 1200, height: 900, x: 148.45, y: 315.55, size: 268.9 };
+  /* Where the icon is in the picture (1200 x 900): in the middle, 20% bigger than in the first picture, which had the name beside it. */
+  const PICTURE = { width: 1200, height: 900, x: 438.66, y: 288.66, size: 322.68 };
 
   /* =============================== the artwork: "Icons/Second Chair icon.svg", 1024 units =============================== */
   const PHONE_PATH = 'M526.69 154.02C513.09 157.02 501.92 163.37 492.08 173.70C484.55 181.65 479.46 190.93 476.32 202.23L474.71 208.17L474.71 815.86L476.32 821.79C479.73 834.21 485.74 844.33 494.67 852.84C503.25 861.00 512.67 866.38 523.76 869.38C528.09 870.56 531.16 870.91 539.95 870.91C551.67 870.98 555.92 870.21 564.99 866.44C570.44 864.21 752.05 760.19 762.16 753.56C778.63 742.67 791.96 725.09 798.44 705.76C803.75 690.00 803.33 705.69 803.33 512.01C803.33 348.26 803.26 338.29 802.07 332.01C800.54 323.91 796.91 312.89 793.63 306.40C787.07 293.28 774.93 279.12 763.91 271.59C756.51 266.49 570.51 159.81 565.41 157.72C557.25 154.30 551.95 153.26 542.04 152.98C534.64 152.77 531.36 152.98 526.69 154.02Z';
   const PLAY_PATH = 'M394.76 299.77C351.22 274.80 313.26 253.31 310.40 252.12C302.45 248.70 296.94 247.52 287.73 247.10C269.31 246.33 252.42 252.82 239.17 265.73C229.75 274.93 224.24 284.56 220.89 297.61L219.35 303.75L219.35 720.28L220.89 726.42C224.24 739.46 229.75 749.09 239.17 758.30C252.42 771.21 269.31 777.70 287.73 776.93C296.94 776.51 302.45 775.33 310.40 771.91C313.26 770.65 351.29 749.23 394.82 724.18L571.90 622.52C625.07 591.96 670.35 565.59 672.51 563.99C684.65 554.64 693.44 540.69 696.58 525.62C698.12 518.29 698.12 505.73 696.58 498.41C693.44 483.41 684.65 469.38 672.51 460.03C670.35 458.43 625.07 432.06 571.90 401.50Z';
-  const PLAY = ['#832fe7', '#7627d6'], PHONE = ['#6b41ee', '#5e35d8'], PALE = '#cfe7fd', GROUND = ['#1d1b49', '#101029'];
+  const PLAY = ['#832fe7', '#7627d6'], PHONE = ['#6b41ee', '#5e35d8'], PALE = '#cfe7fd', GROUND = ['#1e1c49', '#111029'];
   const LIT = '#8a5cff', DIM = '#100c38', WHITE = '#ffffff', GLINT = .2; // GLINT: how strong the light is at most
 
   /* The phone in the logo, as measured from the drawing: its middle, half its width, half its height, the slant of its top
