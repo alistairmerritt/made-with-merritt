@@ -21,7 +21,7 @@
   /* ================================================ things to adjust ================================================ */
   const CONFIG = {
     speed: 1,          // 1.2 is a fifth faster. The rest is not affected
-    hold: 5,           // seconds of stillness between movements
+    hold: 3,           // seconds of stillness between movements
     firstHold: 1.5,    // seconds of stillness when the tile first comes into view, or comes back
     visible: 0.5,      // how much of the tile has to be on screen for it to move
 
@@ -49,8 +49,8 @@
     stick: 0,          // 1: while it is on the screen, the play foreshortens with the phone. 0: it stays flat
     light: 0           // 1: the phone lightens as it faces us and darkens edge-on. 0: flat colour
   };
-  /* Where the icon is in the picture (1200 x 900): in the middle, 20% bigger than in the first picture, which had the name beside it. */
-  const PICTURE = { width: 1200, height: 900, x: 438.66, y: 288.66, size: 322.68 };
+  /* Where the icon is in the picture (1200 x 900): in the middle, 44% bigger than in the first picture, which had the name beside it. */
+  const PICTURE = { width: 1200, height: 900, x: 406.39, y: 256.39, size: 387.22 };
 
   /* =============================== the artwork: "Icons/Second Chair icon.svg", 1024 units =============================== */
   const PHONE_PATH = 'M526.69 154.02C513.09 157.02 501.92 163.37 492.08 173.70C484.55 181.65 479.46 190.93 476.32 202.23L474.71 208.17L474.71 815.86L476.32 821.79C479.73 834.21 485.74 844.33 494.67 852.84C503.25 861.00 512.67 866.38 523.76 869.38C528.09 870.56 531.16 870.91 539.95 870.91C551.67 870.98 555.92 870.21 564.99 866.44C570.44 864.21 752.05 760.19 762.16 753.56C778.63 742.67 791.96 725.09 798.44 705.76C803.75 690.00 803.33 705.69 803.33 512.01C803.33 348.26 803.26 338.29 802.07 332.01C800.54 323.91 796.91 312.89 793.63 306.40C787.07 293.28 774.93 279.12 763.91 271.59C756.51 266.49 570.51 159.81 565.41 157.72C557.25 154.30 551.95 153.26 542.04 152.98C534.64 152.77 531.36 152.98 526.69 154.02Z';
