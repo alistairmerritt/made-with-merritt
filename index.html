@@ -60,7 +60,7 @@
       <p class="mwm-experiments-label">Experiments, explorations and work-in-progress</p>
       <div class="mwm-grid">
         <a href="/second-chair/" class="mwm-card">
-          <div class="mwm-card-image" style="background-image: url('assets/second-chair-card.jpg?v=indigo2')">
+          <div class="mwm-card-image" data-second-chair-mark="assets/second-chair-card.jpg?v=indigo2" style="background-image: url('assets/second-chair-card.jpg?v=indigo2')">
             <span class="mwm-badge mwm-badge--on-dark">Beta</span>
           </div>
           <p class="mwm-card-name">Second Chair for Mac and iPhone</p>
@@ -288,5 +288,7 @@
       });
     })();
   </script>
+  <!-- Second Chair's animated mark, drawn over the one in the card's picture. Without it, the picture is what you see. -->
+  <script src="assets/second-chair-mark.js?v=1" defer></script>
 </body>
 </html>

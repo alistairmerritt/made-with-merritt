@@ -1646,8 +1646,11 @@ section { position: relative; }
   background-position: center;
   transition: transform 0.7s ease;
 }
+/* Second Chair's animated mark sits exactly over the one in the picture, so it zooms with it. */
+.second-chair-mark { transition: transform 0.7s ease; }
 @media (hover: hover) and (pointer: fine) {
-  .mwm-card:hover .mwm-card-image::before {
+  .mwm-card:hover .mwm-card-image::before,
+  .mwm-card:hover .second-chair-mark {
     transform: scale(1.07);
   }
 }
